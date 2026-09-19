@@ -4,6 +4,13 @@ networks:
   private:
     driver: bridge
 
+# Cap container log growth — unbounded json-file logs filled ~24GB and crashed Postgres.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: '50m'
+    max-file: '5'
+
 services:
   postgres:
     image: postgres:16
@@ -59,6 +66,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
+      start_period: 180s
+    logging: *default-logging
     networks:
       - private
 
@@ -84,6 +93,7 @@ services:
     depends_on:
       - explorer-web
       - explorer-express
+    logging: *default-logging
     networks:
       - edge
       - private
@@ -114,6 +124,7 @@ services:
     depends_on:
       - explorer-fast-api
       - explorer-express
+    logging: *default-logging
     networks:
       - private
 
@@ -131,12 +142,17 @@ services:
       BTCEXP_PORT: ${EXPRESS_PORT:-3002}
       VCEXP_DB_BACKEND: ${VCEXP_DB_BACKEND:-sqlite}
       VCEXP_PG_URL: ${VCEXP_PG_URL:-postgres://vericonomy:@postgres:5432/vericonomy}
+      VCEXP_PG_POOL_MAX: ${VCEXP_PG_POOL_MAX:-5}
     expose:
       - '${EXPRESS_PORT:-3002}'
     volumes:
       - vericonomy-cache:/app/cache
       - vericonomy-database:/app/database
       - ./configs/chains.json:/app/configs/chains.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *default-logging
     networks:
       - private
 
@@ -172,14 +188,20 @@ services:
       VCEXP_SQLITE_CACHE_MB: ${VCEXP_SQLITE_CACHE_MB:-256}
       VCEXP_SQLITE_MMAP_MB: ${VCEXP_SQLITE_MMAP_MB:-256}
       VCEXP_CHAIN_HEALTH_CACHE_MS: ${VCEXP_CHAIN_HEALTH_CACHE_MS:-60000}
+      VCEXP_PG_POOL_MAX: ${VCEXP_PG_POOL_MAX:-5}
+      VCEXP_PG_RECOVERY_RETRY_ATTEMPTS: ${VCEXP_PG_RECOVERY_RETRY_ATTEMPTS:-8}
+      VCEXP_PG_RECOVERY_RETRY_DELAY_MS: ${VCEXP_PG_RECOVERY_RETRY_DELAY_MS:-250}
     expose:
       - '${FAST_API_PORT:-3003}'
     volumes:
       - vericonomy-database:/app/database
       - ./configs/chains.json:/app/configs/chains.json:ro
     depends_on:
-      - explorer-express
-      - postgres
+      explorer-express:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    logging: *default-logging
     networks:
       - private
 
@@ -220,9 +242,14 @@ services:
       VCEXP_INDEXER_BLOCKS_PER_PASS: ${VCEXP_INDEXER_BLOCKS_PER_PASS:-100}
       VCEXP_INDEX_ONLY_RPC_BATCH: ${VCEXP_INDEX_ONLY_RPC_BATCH:-25}
       VCEXP_INDEXER_BUSY_TIMEOUT_MS: ${VCEXP_INDEXER_BUSY_TIMEOUT_MS:-30000}
+      VCEXP_PG_POOL_MAX: ${VCEXP_PG_POOL_MAX:-3}
     volumes:
       - vericonomy-database:/app/database
       - ./configs/chains.json:/app/configs/chains.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *default-logging
     networks:
       - private
 
@@ -262,9 +289,14 @@ services:
       VCEXP_INDEX_ONLY_RPC_BATCH: ${VCEXP_INDEX_ONLY_RPC_BATCH:-25}
       VCEXP_INDEXER_BUSY_TIMEOUT_MS: ${VCEXP_INDEXER_BUSY_TIMEOUT_MS:-30000}
       VCEXP_WAL_CHECKPOINT_MODE: ${VCEXP_WAL_CHECKPOINT_MODE:-PASSIVE}
+      VCEXP_PG_POOL_MAX: ${VCEXP_PG_POOL_MAX:-3}
     volumes:
       - vericonomy-database:/app/database
       - ./configs/chains.json:/app/configs/chains.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *default-logging
     networks:
       - private
 

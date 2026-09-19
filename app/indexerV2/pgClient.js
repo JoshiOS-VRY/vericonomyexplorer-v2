@@ -29,7 +29,7 @@ function getPool() {
 
   pool = new pg.Pool({
     connectionString,
-    max: Number(process.env.VCEXP_PG_POOL_MAX ?? 10),
+    max: Number(process.env.VCEXP_PG_POOL_MAX ?? 5),
     idleTimeoutMillis: Number(process.env.VCEXP_PG_IDLE_MS ?? 30_000),
     connectionTimeoutMillis: Number(process.env.VCEXP_PG_CONNECT_MS ?? 10_000),
     statement_timeout: Number(process.env.VCEXP_PG_STATEMENT_TIMEOUT_MS ?? 120_000),

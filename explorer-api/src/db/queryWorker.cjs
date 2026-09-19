@@ -99,7 +99,14 @@ async function getVrmDashboardBundle(options = {}) {
   };
 }
 
+async function pingDatabase(options = {}) {
+  const workerDb = options.db || getWorkerDb();
+  await workerDb.get('SELECT 1 AS ok');
+  return { ok: true };
+}
+
 const handlers = {
+  pingDatabase,
   getChainSummaryIndexed: query.getChainSummary,
   getChainSummaryLiteIndexed: query.getChainSummaryLite,
   getLatestBlocksIndexed: query.getLatestBlocks,

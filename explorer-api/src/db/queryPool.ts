@@ -2,7 +2,7 @@ import os from 'node:os';
 import { Worker } from 'node:worker_threads';
 import path from 'node:path';
 import { loadEnv, repoRoot } from '../env.js';
-import { isSqliteBusyError, WorkerTimeoutError } from '../errors.js';
+import { isPostgresTransientError, isSqliteBusyError, WorkerTimeoutError } from '../errors.js';
 
 loadEnv();
 
@@ -93,6 +93,8 @@ const mainWorkerCount = Math.max(1, totalWorkerCount - fastWorkerCount);
 const defaultWorkerTimeoutMs = Number(process.env.VCEXP_API_DB_WORKER_TIMEOUT_MS ?? 45_000);
 const sqliteBusyRetryAttempts = Number(process.env.VCEXP_SQLITE_BUSY_RETRY_ATTEMPTS ?? 4);
 const sqliteBusyRetryDelayMs = Number(process.env.VCEXP_SQLITE_BUSY_RETRY_DELAY_MS ?? 75);
+const pgRecoveryRetryAttempts = Number(process.env.VCEXP_PG_RECOVERY_RETRY_ATTEMPTS ?? 8);
+const pgRecoveryRetryDelayMs = Number(process.env.VCEXP_PG_RECOVERY_RETRY_DELAY_MS ?? 250);
 const workerFile = path.join(repoRoot, 'explorer-api', 'src', 'db', 'queryWorker.cjs');
 
 function sleep(ms: number): Promise<void> {
@@ -410,14 +412,21 @@ export async function runIndexerQuery<T>(
   }
 
   const execute = async (): Promise<T> => {
-    const maxAttempts = Math.max(1, sqliteBusyRetryAttempts);
+    const sqliteMaxAttempts = Math.max(1, sqliteBusyRetryAttempts);
+    const pgMaxAttempts = Math.max(1, pgRecoveryRetryAttempts);
+    const maxAttempts = Math.max(sqliteMaxAttempts, pgMaxAttempts);
 
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       try {
         return (await queryPool.run(method, args, options, timeoutMs, priority)) as T;
       } catch (error) {
-        if (isSqliteBusyError(error) && attempt < maxAttempts) {
+        if (isSqliteBusyError(error) && attempt < sqliteMaxAttempts) {
           await sleep(sqliteBusyRetryDelayMs * attempt);
+          continue;
+        }
+
+        if (isPostgresTransientError(error) && attempt < pgMaxAttempts) {
+          await sleep(pgRecoveryRetryDelayMs * attempt);
           continue;
         }
 

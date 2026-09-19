@@ -16,4 +16,9 @@ fi
 
 docker compose -f docker-compose.option-a.yml --env-file .env.production build
 docker compose -f docker-compose.option-a.yml --env-file .env.production up -d
+
+if [[ -x "deploy/option-a/continuity/install.sh" ]]; then
+  bash deploy/option-a/continuity/install.sh || echo "Warning: continuity install failed (run as root on host if needed)."
+fi
+
 docker compose -f docker-compose.option-a.yml ps

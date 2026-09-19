@@ -24,6 +24,25 @@ export function isSqliteBusyError(error: unknown): boolean {
   return message.includes('database is locked') || message.includes('sqlite_busy');
 }
 
+/** Postgres startup/recovery or brief connection loss — safe to retry with backoff. */
+export function isPostgresTransientError(error: unknown): boolean {
+  if (!(error instanceof Error)) {
+    return false;
+  }
+
+  const message = error.message.toLowerCase();
+  return (
+    message.includes('recovery mode') ||
+    message.includes('not yet accepting connections') ||
+    message.includes('the database system is shutting down') ||
+    message.includes('connection terminated') ||
+    message.includes('could not connect to server') ||
+    message.includes('server closed the connection unexpectedly') ||
+    message.includes('connection reset by peer') ||
+    message.includes('too many clients already')
+  );
+}
+
 function isTooManyRequestsError(error: unknown): boolean {
   if (error instanceof Error) {
     return error.message === 'Too many requests';
@@ -46,6 +65,10 @@ export function mapErrorToResponse(error: unknown): { statusCode: number; error:
   if (error instanceof Error) {
     if (error.message.includes('Query worker timed out')) {
       return { statusCode: 504, error: error.message };
+    }
+
+    if (isPostgresTransientError(error)) {
+      return { statusCode: 503, error: error.message };
     }
 
     if (error.message === 'Invalid chain id' || error.message === 'Missing query') {

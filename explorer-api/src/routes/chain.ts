@@ -36,6 +36,7 @@ import {
 } from '../data/legacy.js';
 
 import { fetchVrmDashboardBundle } from '../data/vrmDashboard.js';
+import { runIndexerQuery } from '../db/queryPool.js';
 
 import { onAnyTip } from '../live/brokers.js';
 
@@ -227,11 +228,20 @@ export function registerCacheInvalidation(): void {
 }
 
 export async function registerChainRoutes(app: FastifyInstance): Promise<void> {
-  app.get('/v1/health', { ...healthRateLimitRouteConfig }, async () => ({
-    ok: true,
-
-    service: 'explorer-api',
-  }));
+  app.get('/v1/health', { ...healthRateLimitRouteConfig }, async (_request, reply) => {
+    try {
+      await runIndexerQuery('pingDatabase', [], {}, { coalesce: false, timeoutMs: 5_000 });
+      return { ok: true, service: 'explorer-api', database: 'ok' };
+    } catch (error) {
+      reply.code(503);
+      return {
+        ok: false,
+        service: 'explorer-api',
+        database: 'unavailable',
+        error: error instanceof Error ? error.message : 'Database unavailable',
+      };
+    }
+  });
 
   app.get('/v1/indexer/status', async () => swrFetch(healthCache, 'health', fetchIndexerHealth));
 
