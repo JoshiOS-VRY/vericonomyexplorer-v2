@@ -44,7 +44,7 @@ export function ActivityBarChart({
   view,
   activityData,
   blocksData,
-  accentColor = '#d6b25e',
+  accentColor = '#2070c0',
 }: {
   chainId: 'vrm' | 'vrc';
   view: 'activity' | 'blocks';

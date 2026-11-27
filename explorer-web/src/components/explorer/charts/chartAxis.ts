@@ -4,16 +4,16 @@ import type { ChartThemeColors } from '@/hooks/useChartTheme';
 import { formatCompactAxisValue } from '@/lib/chartVisuals';
 
 const FALLBACK: ChartThemeColors = {
-  accent: 'rgb(214, 178, 94)',
-  fg: 'rgb(242, 236, 224)',
-  fgMuted: 'rgb(186, 176, 160)',
-  fgSubtle: 'rgb(138, 129, 117)',
-  border: 'rgb(72, 68, 58)',
-  bgPanel: 'rgb(28, 29, 25)',
-  bgSubtle: 'rgb(20, 21, 18)',
-  success: 'rgb(126, 176, 104)',
-  warning: 'rgb(214, 154, 74)',
-  danger: 'rgb(214, 92, 92)',
+  accent: 'rgb(32, 112, 192)',
+  fg: 'rgb(232, 239, 246)',
+  fgMuted: 'rgb(160, 176, 192)',
+  fgSubtle: 'rgb(122, 140, 158)',
+  border: 'rgb(62, 80, 98)',
+  bgPanel: 'rgb(22, 32, 42)',
+  bgSubtle: 'rgb(16, 24, 32)',
+  success: 'rgb(92, 168, 122)',
+  warning: 'rgb(212, 164, 84)',
+  danger: 'rgb(214, 96, 104)',
 };
 
 function pickColor(colors: ChartThemeColors, key: keyof ChartThemeColors): string {

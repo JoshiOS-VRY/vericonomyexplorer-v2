@@ -127,7 +127,7 @@ export function ChainActivityInsightsChart({ chainId }: { chainId: 'vrm' | 'vrc'
           view={view}
           activityData={activityData}
           blocksData={blocksData}
-          accentColor={chainId === 'vrm' ? '#d6b25e' : '#3ecfb2'}
+          accentColor={chainId === 'vrm' ? '#8eb4d0' : '#2070c0'}
         />
       ) : null}
     </InsightsChartPanel>

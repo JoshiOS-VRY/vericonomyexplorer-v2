@@ -40,8 +40,8 @@ export function resolveCssColor(value: string, element: Element | null = null): 
 
 export function getChainChartColor(chainId: 'vrm' | 'vrc'): string {
   const fallbacks = {
-    vrm: 'rgb(214, 178, 94)',
-    vrc: 'rgb(62, 207, 178)',
+    vrm: 'rgb(142, 184, 214)',
+    vrc: 'rgb(56, 156, 214)',
   };
 
   if (typeof window === 'undefined') {

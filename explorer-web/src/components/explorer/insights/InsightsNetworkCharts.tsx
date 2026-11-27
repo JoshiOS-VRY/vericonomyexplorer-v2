@@ -27,25 +27,25 @@ import { formatDifficulty, formatNumber } from '@/lib/utils';
 
 /** Mineral variants of each chain color so multi-series charts stay in one family. */
 const VRM_SERIES_COLORS = {
-  hashrateKhPerMin: '#d6b25e',
-  difficulty: '#a68456',
-  supply: '#e7d7b1',
-  addressCount: '#8a6a32',
+  hashrateKhPerMin: '#8eb4d0',
+  difficulty: '#5a7c96',
+  supply: '#c5d8e6',
+  addressCount: '#405060',
 } as const;
 
 const VRC_SERIES_COLORS = {
-  interestRatePercent: '#3ecfb2',
-  percentStaked: '#1f8f7a',
-  expectedStakeTimeSeconds: '#9ee8db',
-  difficulty: '#2a6b60',
-  supply: '#d7f6f0',
-  addressCount: '#147a68',
+  interestRatePercent: '#2070c0',
+  percentStaked: '#4090d0',
+  expectedStakeTimeSeconds: '#70b0f0',
+  difficulty: '#1a4a78',
+  supply: '#9ec4e0',
+  addressCount: '#2a6aa0',
 } as const;
 
 function getSeriesColor(chainId: 'vrm' | 'vrc', dataKey: string): string {
   const palette = chainId === 'vrm' ? VRM_SERIES_COLORS : VRC_SERIES_COLORS;
   return (
-    (palette as Record<string, string>)[dataKey] ?? (chainId === 'vrm' ? '#d6b25e' : '#3ecfb2')
+    (palette as Record<string, string>)[dataKey] ?? (chainId === 'vrm' ? '#8eb4d0' : '#2070c0')
   );
 }
 

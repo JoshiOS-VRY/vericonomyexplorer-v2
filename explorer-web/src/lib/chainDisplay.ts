@@ -211,22 +211,22 @@ export type ChainExplorerConfig = {
   blockHref: ((height: number) => string) | null;
 };
 
-/** Brass for Verium, verdigris for VeriCoin. Text-safe midtones. */
+/** Steel from the Verium mark, cerulean from the VeriCoin mark. */
 export const CHAIN_THEME: Record<
   'vrm' | 'vrc',
   { accent: string; accentHover: string; accentFg: string; accentSoft: string }
 > = {
   vrm: {
-    accent: 'rgb(184, 142, 58)',
-    accentHover: 'rgb(214, 178, 94)',
-    accentFg: 'rgb(22, 18, 12)',
-    accentSoft: 'rgb(214, 178, 94, 0.18)',
+    accent: 'rgb(74, 110, 140)',
+    accentHover: 'rgb(142, 184, 214)',
+    accentFg: 'rgb(255, 255, 255)',
+    accentSoft: 'rgb(142, 184, 214, 0.18)',
   },
   vrc: {
-    accent: 'rgb(26, 140, 118)',
-    accentHover: 'rgb(62, 207, 178)',
-    accentFg: 'rgb(8, 28, 24)',
-    accentSoft: 'rgb(62, 207, 178, 0.16)',
+    accent: 'rgb(32, 112, 192)',
+    accentHover: 'rgb(56, 156, 214)',
+    accentFg: 'rgb(255, 255, 255)',
+    accentSoft: 'rgb(56, 156, 214, 0.16)',
   },
 };
 

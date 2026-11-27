@@ -46,7 +46,7 @@ function balanceSeriesColor(colors: ChartThemeColors): string {
 }
 
 function categoryFill(colors: ChartThemeColors, colorKey: keyof ChartThemeColors): string {
-  return colors[colorKey] || '#d6b25e';
+  return colors[colorKey] || '#2070c0';
 }
 
 function formatSignedAxisValue(value: number): string {
