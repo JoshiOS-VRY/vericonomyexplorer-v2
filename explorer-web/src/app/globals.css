@@ -1546,6 +1546,43 @@ html:not(.light) .richlist-rank--bronze {
   backdrop-filter: blur(16px);
 }
 
+.desk-bar {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  grid-template-areas:
+    'brand tools'
+    'search search'
+    'nav nav';
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 0.75rem;
+}
+
+.desk-bar__brand {
+  grid-area: brand;
+}
+
+.desk-bar__tools {
+  grid-area: tools;
+}
+
+.desk-bar__search {
+  grid-area: search;
+}
+
+.desk-bar__nav {
+  grid-area: nav;
+}
+
+@media (min-width: 1024px) {
+  .desk-bar {
+    grid-template-areas: 'brand search tools nav';
+    grid-template-columns: auto minmax(16rem, 1fr) auto auto;
+    gap: 0.75rem 1rem;
+  }
+}
+
 .desk-nav-active {
   color: var(--fg);
   box-shadow: inset 0 -2px 0 var(--accent);
@@ -1557,8 +1594,16 @@ html:not(.light) .richlist-rank--bronze {
   background: var(--bg);
 }
 
+.desk-search,
+.desk-search > div,
+.desk-search label {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .desk-search input {
   height: 2.5rem;
+  min-width: 0;
   background: var(--bg);
   border-color: var(--border-strong);
 }

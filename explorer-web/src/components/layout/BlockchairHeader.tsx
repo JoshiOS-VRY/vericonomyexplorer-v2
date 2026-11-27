@@ -284,54 +284,40 @@ export function BlockchairHeader({
 
   return (
     <header className="desk-header sticky top-0 z-40">
-      <div className="mx-auto grid max-w-[1720px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-5 py-3 sm:px-8 lg:grid-cols-[auto_minmax(16rem,1fr)_auto_auto]">
-        <Link href="/" prefetch className="flex shrink-0 items-center gap-2.5">
+      <div className="desk-bar mx-auto max-w-[1720px] px-4 py-3 sm:px-8">
+        <Link href="/" prefetch className="desk-bar__brand flex min-w-0 items-center gap-2.5">
           <Image
             src="/img/vericonomy/vericonomylogo.png"
             alt=""
             width={36}
             height={36}
-            className="h-9 w-9 object-contain"
+            className="h-9 w-9 shrink-0 object-contain"
           />
-          <span className="font-display text-lg leading-none text-fg">Vericonomy</span>
+          <span className="truncate font-display text-lg leading-none text-fg">Vericonomy</span>
         </Link>
 
-        <div className="desk-search col-span-3 min-w-0 lg:col-span-1 lg:col-start-2">
-          <HeaderSearch />
-        </div>
-
-        <div className="col-start-2 row-start-1 flex shrink-0 items-center justify-end gap-3 lg:col-start-3 lg:row-start-1">
-          <SyncStatusPills
-            initialVrmSummary={initialVrmSummary}
-            initialVrcSummary={initialVrcSummary}
-          />
+        <div className="desk-bar__tools flex shrink-0 items-center gap-2">
+          <div className="hidden lg:block">
+            <SyncStatusPills
+              initialVrmSummary={initialVrmSummary}
+              initialVrcSummary={initialVrcSummary}
+            />
+          </div>
           <ThemeToggle />
         </div>
 
-        <nav
-          className="col-start-3 row-start-1 hidden items-center gap-0.5 lg:col-start-4 lg:flex"
-          aria-label="Main"
-        >
-          {headerNav.map((item) => (
-            <HeaderNavItemView
-              key={item.type === 'dropdown' ? item.label : item.href}
-              pathname={pathname}
-              item={item}
-              className="rounded px-2.5 py-1.5 text-sm font-medium transition-colors"
-            />
-          ))}
-        </nav>
-      </div>
+        <div className="desk-search desk-bar__search min-w-0">
+          <HeaderSearch />
+        </div>
 
-      <div className="px-5 pb-3 lg:hidden sm:px-8">
-        <nav className="flex gap-1 overflow-x-auto" aria-label="Main">
+        <nav className="desk-bar__nav flex items-center gap-1 overflow-x-auto" aria-label="Main">
           {headerNav.map((item) => (
             <HeaderNavItemView
               key={item.type === 'dropdown' ? item.label : item.href}
               pathname={pathname}
               item={item}
               usePortalMenu
-              className="shrink-0 rounded px-2.5 py-1 text-sm font-medium"
+              className="shrink-0 rounded px-2.5 py-1.5 text-sm font-medium transition-colors"
             />
           ))}
         </nav>

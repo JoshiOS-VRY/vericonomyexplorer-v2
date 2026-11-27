@@ -341,7 +341,7 @@ export function ExplorerSearchCombobox({
   return (
     <div ref={rootRef} className={cn('relative w-full', className)}>
       <div className={cn('flex gap-2', isBlockchair ? 'flex-row' : 'flex-col sm:flex-row')}>
-        <label className="relative flex-1">
+        <label className="relative min-w-0 flex-1">
           <span className="sr-only">Search</span>
           <svg
             viewBox="0 0 24 24"
