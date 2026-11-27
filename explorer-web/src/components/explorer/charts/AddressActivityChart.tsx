@@ -12,7 +12,10 @@ import {
   YAxis,
 } from 'recharts';
 import type { RechartsTooltipContentProps } from '@/components/explorer/charts/ThemedChartTooltip';
-import { chartYAxisProps, niceAlignedZeroYAxisDomains } from '@/components/explorer/charts/chartAxis';
+import {
+  chartYAxisProps,
+  niceAlignedZeroYAxisDomains,
+} from '@/components/explorer/charts/chartAxis';
 import type { ChartThemeColors } from '@/hooks/useChartTheme';
 import type { AddressBalanceHistoryPeriodId } from '@/lib/api/types';
 import { CHART_ANIMATION, CHART_MARGINS, formatCompactAxisValue } from '@/lib/chartVisuals';
@@ -43,7 +46,7 @@ function balanceSeriesColor(colors: ChartThemeColors): string {
 }
 
 function categoryFill(colors: ChartThemeColors, colorKey: keyof ChartThemeColors): string {
-  return colors[colorKey] || '#418bca';
+  return colors[colorKey] || '#d6b25e';
 }
 
 function formatSignedAxisValue(value: number): string {

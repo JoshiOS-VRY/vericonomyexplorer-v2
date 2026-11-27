@@ -24,10 +24,6 @@ export function ChartFrame({
         className
       )}
     >
-      <div
-        className="insights-chart-frame-glow pointer-events-none absolute inset-0 overflow-hidden rounded-xl"
-        aria-hidden
-      />
       <div className={cn('insights-chart-canvas relative w-full px-1 pt-1', heightClass)}>
         {children}
       </div>

@@ -60,7 +60,7 @@ export function InsightsDashboard({
   const chainAccent = getChainAccentVar(chainId);
 
   return (
-    <div className="insights-dashboard space-y-6">
+    <div className="insights-dashboard space-y-6" data-chain={chainId}>
       <BcPageHeader
         title="Insights"
         subtitle="Network metrics, chain activity, and market history"

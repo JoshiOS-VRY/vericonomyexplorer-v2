@@ -211,25 +211,22 @@ export type ChainExplorerConfig = {
   blockHref: ((height: number) => string) | null;
 };
 
-/**
- * Verium: primary #46505a, secondary #84b4dd, ternary #586a7a, quaternary #418bca.
- * Vericoin: primary #418bca, secondary #032c57, ternary #eceeed.
- */
+/** Brass for Verium, verdigris for VeriCoin. Text-safe midtones. */
 export const CHAIN_THEME: Record<
   'vrm' | 'vrc',
   { accent: string; accentHover: string; accentFg: string; accentSoft: string }
 > = {
   vrm: {
-    accent: 'rgb(70 80 90)',
-    accentHover: 'rgb(88 106 122)',
-    accentFg: 'rgb(255 255 255)',
-    accentSoft: 'rgb(132 180 221 / 0.14)',
+    accent: 'rgb(184, 142, 58)',
+    accentHover: 'rgb(214, 178, 94)',
+    accentFg: 'rgb(22, 18, 12)',
+    accentSoft: 'rgb(214, 178, 94, 0.18)',
   },
   vrc: {
-    accent: 'rgb(65 139 202)',
-    accentHover: 'rgb(3 44 87)',
-    accentFg: 'rgb(255 255 255)',
-    accentSoft: 'rgb(65 139 202 / 0.12)',
+    accent: 'rgb(26, 140, 118)',
+    accentHover: 'rgb(62, 207, 178)',
+    accentFg: 'rgb(8, 28, 24)',
+    accentSoft: 'rgb(62, 207, 178, 0.16)',
   },
 };
 

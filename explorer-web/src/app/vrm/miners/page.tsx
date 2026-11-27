@@ -61,7 +61,7 @@ export default async function MinersPage({
 
   if (!miners.enabled && miners.message) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" data-chain="vrm">
         <PageHero
           title="Verium Top Miners"
           subtitle="Addresses ranked by coinbase rewards earned."
@@ -74,7 +74,7 @@ export default async function MinersPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-chain="vrm">
       <PageHero
         title="Verium Top Miners"
         subtitle="Addresses ranked by VRM earned from block rewards in the selected period."

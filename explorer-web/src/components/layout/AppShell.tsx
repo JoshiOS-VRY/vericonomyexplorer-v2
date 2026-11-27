@@ -2,6 +2,7 @@ import { SearchRecentBlocksProvider } from '@/components/explorer/SearchRecentBl
 import { ChainLiveBootstrap } from '@/lib/chainLive/ChainLiveBootstrap';
 import { ClientProviders } from '@/components/layout/ClientProviders';
 import { BlockchairHeader } from '@/components/layout/BlockchairHeader';
+import { ExplorerStatusFooter } from '@/components/layout/ExplorerStatusFooter';
 import type { ChainSummary } from '@/lib/api/types';
 
 export function AppShell({
@@ -32,12 +33,10 @@ export function AppShell({
             initialVrcSummary={initialVrcSummary}
           />
         </SearchRecentBlocksProvider>
-        <main className="flex-1 px-5 py-8 sm:px-8">
+        <main className="desk-main flex-1 px-5 py-8 sm:px-8">
           <div className="mx-auto max-w-[1720px]">{children}</div>
         </main>
-        <footer className="border-t border-border bg-bg-panel py-4 text-center text-xs text-fg-subtle">
-          Vericonomy Explorer · Verium (VRM) · VeriCoin (VRC)
-        </footer>
+        <ExplorerStatusFooter />
       </div>
     </ClientProviders>
   );

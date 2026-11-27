@@ -25,26 +25,28 @@ import {
 import type { AddressBalanceHistoryPeriodId } from '@/lib/api/types';
 import { formatDifficulty, formatNumber } from '@/lib/utils';
 
-/** Distinct, SVG-safe hex colors per metric (VRM gray is too subtle for charts) */
+/** Mineral variants of each chain color so multi-series charts stay in one family. */
 const VRM_SERIES_COLORS = {
-  hashrateKhPerMin: '#418bca',
-  difficulty: '#586a7a',
-  supply: '#359b37',
-  addressCount: '#7c6af0',
+  hashrateKhPerMin: '#d6b25e',
+  difficulty: '#a68456',
+  supply: '#e7d7b1',
+  addressCount: '#8a6a32',
 } as const;
 
 const VRC_SERIES_COLORS = {
-  interestRatePercent: '#418bca',
-  percentStaked: '#359b37',
-  expectedStakeTimeSeconds: '#f59e0b',
-  difficulty: '#586a7a',
-  supply: '#359b37',
-  addressCount: '#7c6af0',
+  interestRatePercent: '#3ecfb2',
+  percentStaked: '#1f8f7a',
+  expectedStakeTimeSeconds: '#9ee8db',
+  difficulty: '#2a6b60',
+  supply: '#d7f6f0',
+  addressCount: '#147a68',
 } as const;
 
 function getSeriesColor(chainId: 'vrm' | 'vrc', dataKey: string): string {
   const palette = chainId === 'vrm' ? VRM_SERIES_COLORS : VRC_SERIES_COLORS;
-  return (palette as Record<string, string>)[dataKey] ?? '#418bca';
+  return (
+    (palette as Record<string, string>)[dataKey] ?? (chainId === 'vrm' ? '#d6b25e' : '#3ecfb2')
+  );
 }
 
 function NetworkMetricChart({

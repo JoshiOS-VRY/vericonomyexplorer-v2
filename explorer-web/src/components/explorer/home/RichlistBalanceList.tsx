@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { VrmAddressLabel } from '@/components/explorer/address/VrmAddressLink';
 import type { RichlistItem } from '@/lib/api/types';
-import { CHAIN_THEME, type ChainId } from '@/lib/chainDisplay';
+import { type ChainId } from '@/lib/chainDisplay';
 import { formatSupplySharePct, supplySharePercent } from '@/lib/formatMarket';
 import { cn, ellipsizeMiddle, formatCompactBalance } from '@/lib/utils';
 
@@ -39,7 +39,6 @@ export function RichlistBalanceList({
   totalSupply,
   addressHref,
 }: RichlistBalanceListProps) {
-  const theme = CHAIN_THEME[chainId];
   const listedSharePct = computeListedSupplyShare(items, totalSupply);
   const ticker = items[0]?.balance.ticker ?? '';
 
@@ -49,8 +48,8 @@ export function RichlistBalanceList({
       data-chain={chainId}
       style={
         {
-          '--richlist-accent': theme.accent,
-          '--richlist-accent-soft': theme.accentSoft,
+          '--richlist-accent': `var(--chain-${chainId})`,
+          '--richlist-accent-soft': `var(--chain-${chainId}-soft)`,
         } as React.CSSProperties
       }
     >
@@ -64,6 +63,7 @@ export function RichlistBalanceList({
       <ul className="richlist-balance-list__body" role="list">
         {items.map((item) => {
           const amount = Number.parseFloat(item.balance.amount);
+          const share = supplySharePercent(amount, totalSupply);
           const shareLabel = formatSupplySharePct(amount, totalSupply);
           const href = addressHref(item.address);
           const isPodium = item.rank <= 3;
@@ -120,6 +120,9 @@ export function RichlistBalanceList({
                     {item.balance.ticker}
                   </span>
                 </div>
+                <span className="richlist-share-track" aria-hidden>
+                  <span style={{ width: `${Math.min(share ?? 0, 100)}%` }} />
+                </span>
               </Link>
             </li>
           );

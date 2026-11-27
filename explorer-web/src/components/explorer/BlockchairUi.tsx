@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PageIntro } from '@/components/ui/PageIntro';
 import { ChainAddressLink } from '@/components/explorer/address/ChainAddressLink';
 import { AnimatedStatValue } from '@/components/explorer/AnimatedStatValue';
 import { parseAddressFromExplorerHref } from '@/lib/explorerAddressHref';
@@ -15,18 +16,7 @@ export function BcPageHeader({
   badge?: React.ReactNode;
   action?: React.ReactNode;
 }) {
-  return (
-    <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold tracking-tight text-fg sm:text-[1.75rem]">{title}</h1>
-          {badge}
-        </div>
-        {subtitle ? <p className="mt-1 text-sm text-fg-muted">{subtitle}</p> : null}
-      </div>
-      {action}
-    </div>
-  );
+  return <PageIntro title={title} subtitle={subtitle} badge={badge} action={action} />;
 }
 
 export function BcStatGrid({
@@ -77,9 +67,7 @@ export function BcStat({
       <div className="text-[11px] font-semibold uppercase tracking-wide text-fg-subtle">
         {label}
       </div>
-      <div
-        className={cn('mt-1.5 text-lg font-bold tabular-nums tracking-tight text-fg sm:text-xl')}
-      >
+      <div className={cn('font-display mt-1.5 text-lg tabular-nums text-fg sm:text-xl')}>
         {renderedValue}
       </div>
       {sub ? <div className="mt-1 text-xs text-fg-muted">{sub}</div> : null}

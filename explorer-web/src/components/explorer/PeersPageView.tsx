@@ -27,7 +27,7 @@ export async function PeersPageView({ chainId, coinName }: { chainId: string; co
     peers = await getPeers(chainId, { limit: 300 });
   } catch {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" data-chain={chainId}>
         <BcPageHeader title="Peers" subtitle={`Nodes connected to the ${coinName} explorer.`} />
         <AlertBanner title="Peers Unavailable">
           Unable to load peer information from the {coinName} node right now.
@@ -38,7 +38,7 @@ export async function PeersPageView({ chainId, coinName }: { chainId: string; co
 
   if (peers.total === 0) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" data-chain={chainId}>
         <BcPageHeader title="Peers" subtitle={`Nodes connected to the ${coinName} explorer.`} />
         <AlertBanner title="No peers connected">
           The {coinName} explorer node is not currently reporting any connected peers.
@@ -48,7 +48,7 @@ export async function PeersPageView({ chainId, coinName }: { chainId: string; co
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-chain={chainId}>
       <BcPageHeader
         title="Peers"
         subtitle={`Nodes connected to the ${coinName} explorer wallet right now.`}

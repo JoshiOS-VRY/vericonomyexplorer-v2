@@ -4,7 +4,6 @@ import { AlertBanner } from '@/components/explorer/ExplorerUi';
 import { UserMessageBanner } from '@/components/explorer/UserMessageBanner';
 import { VericonomyHomeLiveBand } from '@/components/explorer/home/VericonomyHomeLiveBand';
 import { VericonomyHomeRichlists } from '@/components/explorer/home/VericonomyHomeRichlists';
-import { VericonomyHomeStatic } from '@/components/explorer/home/VericonomyHomeSections';
 import { getHomeNetwork, getHomeShell, getLandingData } from '@/lib/api/indexer';
 import type {
   ChainSummary,
@@ -66,8 +65,6 @@ export default async function HomePage() {
         vrcSummary={normalized.vrc.summary}
         initialNetwork={network ?? undefined}
       />
-
-      <VericonomyHomeStatic />
     </div>
   );
 }

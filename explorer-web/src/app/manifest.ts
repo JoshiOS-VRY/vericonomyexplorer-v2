@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
-    background_color: '#0f1419',
-    theme_color: '#418bca',
+    background_color: '#0c0d0b',
+    theme_color: '#0c0d0b',
     icons: [
       {
         src: '/img/vericonomy/vericonomylogo.png',

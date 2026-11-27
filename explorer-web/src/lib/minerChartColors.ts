@@ -2,19 +2,19 @@ import { VERIUM_POOL_PAYOUT_ADDRESS } from '@/lib/veriumPoolExtracted';
 
 /** Distinct, theme-friendly palette for miner share / distribution charts. */
 export const MINER_CHART_PALETTE = [
-  '#418bca',
-  '#586a7a',
-  '#359b37',
-  '#6366f1',
-  '#14b8a6',
-  '#f59e0b',
-  '#ec4899',
-  '#8b5cf6',
-  '#0ea5e9',
-  '#64748b',
+  '#d6b25e',
+  '#3ecfb2',
+  '#c47a4a',
+  '#8f9a78',
+  '#e7d7b1',
+  '#6e8b74',
+  '#a68456',
+  '#4f6f68',
+  '#b7a48a',
+  '#7d6b4f',
 ] as const;
 
-export const MINER_CHART_OTHERS_COLOR = '#94a3b8';
+export const MINER_CHART_OTHERS_COLOR = '#8a8175';
 
 export function getMinerSeriesColor(seriesId: string, index: number): string {
   if (seriesId === '__others__') {

@@ -37,7 +37,6 @@ export function AddressDetailLive({
   return (
     <div className={cn(isRefreshing && 'opacity-[0.98] transition-opacity')}>
       <AddressHero chainId={chainId} result={result} />
-      <AddressMetricStrip result={result} />
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
@@ -46,6 +45,10 @@ export function AddressDetailLive({
         <div>
           <AddressRichlistRankClient chainId={chainId} address={result.address} />
         </div>
+      </div>
+
+      <div className="mt-6">
+        <AddressMetricStrip result={result} />
       </div>
 
       {ADDRESS_UTXOS_ENABLED ? (

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ChainAddressLink } from '@/components/explorer/address/ChainAddressLink';
 import { Badge } from '@/components/ui/Badge';
+import { PageIntro } from '@/components/ui/PageIntro';
 import { parseAddressFromExplorerHref } from '@/lib/explorerAddressHref';
 import type { ChainId } from '@/lib/chainDisplay';
 import { cn, ellipsizeMiddle, formatBlockAge, formatNumber, formatUnixTime } from '@/lib/utils';
@@ -78,7 +79,7 @@ export function MetricStrip({
           <div className="text-[11px] font-medium uppercase tracking-wide text-fg-subtle">
             {item.label}
           </div>
-          <div className="mt-1 text-sm font-semibold tabular-nums text-fg">{item.value}</div>
+          <div className="font-display mt-1 text-base tabular-nums text-fg">{item.value}</div>
           {item.hint ? <div className="mt-0.5 text-[11px] text-fg-subtle">{item.hint}</div> : null}
         </div>
       ))}
@@ -423,20 +424,7 @@ export function PageHero({
   eyebrow?: string;
   actions?: React.ReactNode;
 }) {
-  return (
-    <div className="rounded-xl border border-border bg-bg-panel px-5 py-5 shadow-sm sm:px-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          {eyebrow ? (
-            <p className="text-xs font-medium uppercase tracking-wider text-fg-subtle">{eyebrow}</p>
-          ) : null}
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-fg">{title}</h1>
-          {subtitle ? <p className="mt-2 max-w-2xl text-sm text-fg-muted">{subtitle}</p> : null}
-        </div>
-        {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
-      </div>
-    </div>
-  );
+  return <PageIntro eyebrow={eyebrow} title={title} subtitle={subtitle} action={actions} />;
 }
 
 export function WalletHero({

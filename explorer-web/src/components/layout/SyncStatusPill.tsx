@@ -47,23 +47,21 @@ export function SyncStatusPill({
             : `${config.name} offline`
       }
       className={cn(
-        'hidden items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-semibold tabular-nums sm:inline-flex',
-        isLoading || showLive
-          ? 'border-border bg-bg-subtle text-fg-muted'
-          : 'border-warning/40 bg-warning/10 text-warning'
+        'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-1.5 py-1 text-xs font-semibold tabular-nums',
+        isLoading || showLive ? 'text-fg' : 'text-warning'
       )}
     >
       <span
         className={cn(
           'h-1.5 w-1.5 shrink-0 rounded-full',
-          isLoading
-            ? 'animate-pulse bg-fg-subtle'
-            : showLive
-              ? 'bg-success live-dot-breathe'
-              : 'bg-warning'
+          isLoading ? 'animate-pulse bg-fg-subtle' : showLive ? 'live-dot-breathe' : 'bg-warning'
         )}
+        style={showLive ? { backgroundColor: `var(--chain-${chainId})` } : undefined}
       />
-      <span className="text-[10px] font-bold uppercase tracking-wide text-fg-subtle">
+      <span
+        className="text-[10px] font-bold uppercase tracking-wide"
+        style={{ color: `var(--chain-${chainId})` }}
+      >
         {config.ticker}
       </span>
       <span className={cn(isLoading && 'animate-pulse')}>{heightLabel}</span>

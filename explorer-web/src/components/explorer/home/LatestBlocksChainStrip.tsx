@@ -1,15 +1,15 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { Blocks, ChevronRight, Radio } from 'lucide-react';
+import { ChainMark } from '@/components/ui/ChainMark';
+import { Figure } from '@/components/ui/Figure';
 import { LiveRelativeTime } from '@/components/explorer/LiveRelativeTime';
 import { BcTableLink } from '@/components/explorer/BlockchairUi';
 import { ExtractedByCell } from '@/components/explorer/block/ExtractedByCell';
 import { formatHeight } from '@/components/explorer/ExplorerUi';
 import { ChainMarketCard } from '@/components/explorer/home/ChainMarketCard';
 import { ChainNetworkCard } from '@/components/explorer/home/ChainNetworkCard';
-import { ChainHubStatCell, ChainHubStatRow } from '@/components/explorer/home/ChainHubStats';
 import { useLatestBlocksPoll } from '@/hooks/useLatestBlocksPoll';
 import type {
   ChainMarket,
@@ -18,17 +18,8 @@ import type {
   VrcNetworkStats,
   VrmNetworkStats,
 } from '@/lib/api/types';
-import {
-  LATEST_BLOCKS_COUNT,
-  LATEST_BLOCKS_STRIP_COUNT,
-} from '@/lib/chainBlocksDisplay';
-import {
-  CHAIN_EXPLORERS,
-  CHAIN_THEME,
-  getChainTipHeight,
-  isChainAtTip,
-  type ChainId,
-} from '@/lib/chainDisplay';
+import { LATEST_BLOCKS_COUNT, LATEST_BLOCKS_STRIP_COUNT } from '@/lib/chainBlocksDisplay';
+import { CHAIN_EXPLORERS, getChainTipHeight, isChainAtTip, type ChainId } from '@/lib/chainDisplay';
 import { isOptimisticTipBlock } from '@/lib/liveBlocksMerge';
 import { formatPercent } from '@/lib/formatMarket';
 import { isVeriumPoolExtracted } from '@/lib/veriumPoolExtracted';
@@ -56,7 +47,6 @@ export function ChainHubSection({
   seedBlocks,
 }: ChainHubSectionProps) {
   const config = CHAIN_EXPLORERS[chainId];
-  const theme = CHAIN_THEME[chainId];
   const health = summary.health;
   const {
     blocks: displayBlocks,
@@ -80,54 +70,62 @@ export function ChainHubSection({
       data-chain={chainId}
       style={
         {
-          '--block-chain-accent': theme.accent,
-          '--block-chain-accent-soft': theme.accentSoft,
+          '--block-chain-accent': `var(--chain-${chainId})`,
+          '--block-chain-accent-soft': `var(--chain-${chainId}-soft)`,
           '--block-strip-columns': LATEST_BLOCKS_STRIP_COUNT,
         } as React.CSSProperties
       }
     >
-      <div className="chain-hub-section__identity flex shrink-0 items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
+      <div className="chain-hub-section__identity flex shrink-0 items-center justify-between gap-4 border-b border-border px-4 py-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="chain-hub-section__logo-ring flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-bg-subtle/60">
-            <Image
-              src={config.logo}
-              alt=""
-              width={28}
-              height={28}
-              className="h-7 w-7 object-contain"
-            />
-          </span>
+          <ChainMark chainId={chainId} />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-base font-semibold tracking-tight text-fg sm:text-lg">
-                {config.name}
-              </h2>
+              <h2 className="text-2xl text-fg sm:text-3xl">{config.name}</h2>
               <span className="chain-hub-section__ticker rounded-md px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">
                 {config.ticker}
               </span>
-              <span className="text-xs text-fg-subtle">{config.consensus}</span>
             </div>
+            <p className="mt-1 text-xs text-fg-subtle">{config.consensus}</p>
+            <p className="mt-1 text-xs text-fg-muted">
+              {formatHeight(health.counts.addressCount)} addresses
+            </p>
           </div>
         </div>
-        {config.exploreHref ? (
-          <Link
-            href={config.exploreHref}
-            prefetch
-            className={cn(
-              'chain-explore-btn shrink-0 rounded-md px-3 py-1.5 text-xs sm:text-sm',
-              chainId === 'vrm' ? 'chain-explore-btn-vrm' : 'chain-explore-btn-vrc'
-            )}
-          >
-            <span className="inline-flex items-center gap-1">
-              Explore
-              <ChevronRight className="h-3.5 w-3.5" />
+        <div className="flex shrink-0 flex-col items-end gap-3">
+          <Figure
+            chainId={chainId}
+            label="Height"
+            value={formatHeight(displayHeight)}
+            valueClassName={heightPulse ? 'live-height-pulse' : undefined}
+            hint={
+              tipBlock ? (
+                <LiveRelativeTime time={tipBlock.time} interval="second" className="truncate" />
+              ) : (
+                '—'
+              )
+            }
+          />
+          {config.exploreHref ? (
+            <Link
+              href={config.exploreHref}
+              prefetch
+              className={cn(
+                'chain-explore-btn shrink-0 rounded-md px-3 py-1.5 text-xs sm:text-sm',
+                chainId === 'vrm' ? 'chain-explore-btn-vrm' : 'chain-explore-btn-vrc'
+              )}
+            >
+              <span className="inline-flex items-center gap-1">
+                Explore
+                <ChevronRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          ) : (
+            <span className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg-subtle">
+              Stats live
             </span>
-          </Link>
-        ) : (
-          <span className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg-subtle">
-            Stats live
-          </span>
-        )}
+          )}
+        </div>
       </div>
 
       <div className="chain-hub-section__blocks chain-hub-section__blocks--hero min-h-0 flex-1">
@@ -137,10 +135,7 @@ export function ChainHubSection({
               Latest blocks
             </h4>
             <span className="chain-hub-blocks-live inline-flex items-center gap-1 rounded-full border border-success/30 bg-success/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-success">
-              <Radio
-                className={cn('h-2.5 w-2.5', isRefreshing && 'animate-pulse')}
-                aria-hidden
-              />
+              <Radio className={cn('h-2.5 w-2.5', isRefreshing && 'animate-pulse')} aria-hidden />
               Live
             </span>
           </div>
@@ -200,8 +195,8 @@ export function ChainHubSection({
                 aria-describedby={`${chainId}-latest-blocks-caption`}
               >
                 <caption id={`${chainId}-latest-blocks-caption`} className="sr-only">
-                  Latest {tableRows.length} {config.ticker} blocks with hash, producer, mined
-                  time, transactions, size, and difficulty.
+                  Latest {tableRows.length} {config.ticker} blocks with hash, producer, mined time,
+                  transactions, size, and difficulty.
                 </caption>
                 <colgroup>
                   <col className="block-chain-table__col--height" />
@@ -252,33 +247,7 @@ export function ChainHubSection({
         )}
       </div>
 
-      <ChainHubStatRow cols={3} className="chain-hub-quick-stats shrink-0 border-y border-border">
-        <ChainHubStatCell
-          label="Height"
-          value={formatHeight(displayHeight)}
-          numericValue={displayHeight ?? undefined}
-          animated
-          pulse={heightPulse}
-        />
-        <ChainHubStatCell
-          label="Addresses"
-          value={formatHeight(health.counts.addressCount)}
-          numericValue={health.counts.addressCount}
-          animated
-        />
-        <ChainHubStatCell
-          label="Latest"
-          value={
-            tipBlock ? (
-              <LiveRelativeTime time={tipBlock.time} interval="second" className="truncate" />
-            ) : (
-              '—'
-            )
-          }
-        />
-      </ChainHubStatRow>
-
-      <div className="chain-hub-section__metrics shrink-0">
+      <div className="chain-hub-section__metrics shrink-0 border-t border-border">
         <ChainMarketCard chainId={chainId} market={market} embedded animated hubLayout />
         <ChainNetworkCard chainId={chainId} network={network} embedded animated hubLayout />
       </div>
@@ -362,7 +331,12 @@ function BlockTimelineCell({
         )}
         aria-hidden
       />
-      <span className={cn('block-timeline__height tabular-nums', isTip && 'block-timeline__height--tip')}>
+      <span
+        className={cn(
+          'block-timeline__height tabular-nums',
+          isTip && 'block-timeline__height--tip'
+        )}
+      >
         {label}
       </span>
       <span className="block-timeline__meta-cell tabular-nums">{meta}</span>
@@ -370,10 +344,7 @@ function BlockTimelineCell({
   );
 
   return (
-    <div
-      className="block-timeline__cell"
-      style={{ opacity: `calc(0.55 + ${recency} * 0.45)` }}
-    >
+    <div className="block-timeline__cell" style={{ opacity: `calc(0.55 + ${recency} * 0.45)` }}>
       {href ? (
         <Link href={href} prefetch className="block-timeline__link" title={label}>
           {content}

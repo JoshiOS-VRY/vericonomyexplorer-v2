@@ -44,7 +44,7 @@ export function ActivityBarChart({
   view,
   activityData,
   blocksData,
-  accentColor = '#418bca',
+  accentColor = '#d6b25e',
 }: {
   chainId: 'vrm' | 'vrc';
   view: 'activity' | 'blocks';
@@ -124,7 +124,7 @@ export function ActivityBarChart({
               dataKey="received"
               name="Transfers"
               stackId="a"
-              fill={colors.accent || '#418bca'}
+              fill={colors.accent || accentColor}
               radius={[4, 4, 0, 0]}
               animationDuration={CHART_ANIMATION.duration}
             />

@@ -17,7 +17,7 @@ import type { ChainSummary, TransactionResult } from '@/lib/api/types';
 import { CHAIN_EXPLORERS, type ChainId } from '@/lib/chainDisplay';
 import { snapshotFromSummary } from '@/lib/chainLive/store';
 import { ENTITY_LIVE_POLL_MS, NEAR_TIP_BLOCK_THRESHOLD } from '@/lib/liveDataConfig';
-import { ellipsizeMiddle } from '@/lib/utils';
+import { ellipsizeMiddle, formatCoinAmount } from '@/lib/utils';
 
 function txLiveSignature(result: TransactionResult): string {
   const tx = result.transaction;
@@ -90,7 +90,18 @@ export function TransactionDetailLive({
   return (
     <>
       <EntityHero
+        chainId={chainId}
         eyebrow={`${chain.name} transaction`}
+        figure={
+          result.totals ? (
+            <>
+              {formatCoinAmount(result.totals.output.amount)}{' '}
+              <span className="text-[0.42em] tracking-normal">{result.totals.output.ticker}</span>
+            </>
+          ) : (
+            ellipsizeMiddle(tx.txid, 18)
+          )
+        }
         title={ellipsizeMiddle(tx.txid, 24)}
         hash={tx.txid}
         badges={<TxShareActions chainId={chainId} txid={tx.txid} />}
@@ -101,8 +112,8 @@ export function TransactionDetailLive({
         }
       />
 
-      <TxStatusBar result={result} chainId={chainId} />
       <TxFlowDiagram result={result} chainId={chainId} />
+      <TxStatusBar result={result} chainId={chainId} />
       <TxMetricStrip result={result} />
       <TxAddressStory events={result.addressEvents} chainId={chainId} />
       <TxBlockNav result={result} chainId={chainId} />

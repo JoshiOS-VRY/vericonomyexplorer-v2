@@ -29,7 +29,7 @@ export default async function VrcRichlistPage({
 
   if (!richlist.enabled && richlist.message) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" data-chain="vrc">
         <BcPageHeader title="Rich list" subtitle="Top VRC addresses by balance." />
         <AlertBanner title="Richlist Unavailable">
           {formatExplorerUserMessage(richlist.message)}
@@ -48,7 +48,7 @@ export default async function VrcRichlistPage({
   const to = Math.min(paging.offset + paging.limit, paging.total);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-chain="vrc">
       <BcPageHeader
         title="Rich list"
         subtitle={`Showing ${formatHeight(from)}–${formatHeight(to)} of ${formatHeight(paging.total)} addresses`}

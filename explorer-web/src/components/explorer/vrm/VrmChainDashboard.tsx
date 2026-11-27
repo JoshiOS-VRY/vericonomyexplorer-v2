@@ -71,7 +71,7 @@ export function VrmChainDashboard({
   const richlistSupply = resolveRichlistTotalSupply(network.supply, market);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-chain="vrm">
       <ChainExplorerHero
         chainId="vrm"
         health={summary.health}

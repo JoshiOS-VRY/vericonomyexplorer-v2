@@ -80,6 +80,7 @@ export function BlockDetailHero({
   previousHash,
   nextHash,
   actions,
+  chainId,
 }: {
   height: number;
   hash: string;
@@ -90,9 +91,17 @@ export function BlockDetailHero({
   previousHash?: string | null;
   nextHash?: string | null;
   actions?: React.ReactNode;
+  chainId?: 'vrm' | 'vrc';
 }) {
   return (
-    <section className="wallet-panel">
+    <section
+      className="wallet-panel desk-entity"
+      style={
+        chainId
+          ? ({ '--entity-accent': `var(--chain-${chainId})` } as React.CSSProperties)
+          : undefined
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 px-4 py-2.5 sm:px-5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           {blockTime ? (
@@ -106,12 +115,8 @@ export function BlockDetailHero({
 
       <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-fg-subtle">
-            Block height
-          </p>
-          <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight text-fg sm:text-[2.75rem] sm:leading-none">
-            {height.toLocaleString()}
-          </p>
+          <p className="desk-kicker">Block height</p>
+          <p className="desk-entity__figure text-fg">{height.toLocaleString()}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <code className="max-w-full truncate rounded-md border border-border/70 bg-bg-panel/50 px-2.5 py-1 text-xs text-fg-muted">
               {hash}
@@ -178,6 +183,8 @@ export function EntityHero({
   meta,
   badges,
   footer,
+  figure,
+  chainId,
 }: {
   eyebrow: string;
   title: React.ReactNode;
@@ -185,16 +192,34 @@ export function EntityHero({
   meta?: React.ReactNode;
   badges?: React.ReactNode;
   footer?: React.ReactNode;
+  figure?: React.ReactNode;
+  chainId?: 'vrm' | 'vrc';
 }) {
   return (
-    <section className="wallet-panel">
+    <section
+      className="wallet-panel desk-entity"
+      style={
+        chainId
+          ? ({ '--entity-accent': `var(--chain-${chainId})` } as React.CSSProperties)
+          : undefined
+      }
+    >
       <div className="flex flex-wrap items-center gap-2 border-b border-border/70 px-4 py-2.5 sm:px-5">
         {badges}
         {meta}
       </div>
       <div className="p-4 sm:p-5">
-        <p className="text-xs font-medium uppercase tracking-wider text-fg-subtle">{eyebrow}</p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{title}</h1>
+        <p className="desk-kicker">{eyebrow}</p>
+        {figure ? <div className="desk-entity__figure text-fg">{figure}</div> : null}
+        <h1
+          className={cn(
+            figure
+              ? 'hash-mono mt-3 text-sm font-medium tracking-normal text-fg-muted'
+              : 'mt-2 text-2xl text-fg sm:text-3xl'
+          )}
+        >
+          {title}
+        </h1>
         {hash ? (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <code className="max-w-full break-all rounded-md border border-border/70 bg-bg-panel/50 px-2.5 py-1 text-xs text-fg-muted">

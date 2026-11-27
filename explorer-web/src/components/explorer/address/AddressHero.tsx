@@ -15,7 +15,18 @@ export function AddressHero({ chainId, result }: { chainId: ChainId; result: Add
 
   return (
     <EntityHero
+      chainId={chainId}
       eyebrow={`${chain.name} address`}
+      figure={
+        result.found ? (
+          <>
+            {balance.balance.amount}{' '}
+            <span className="text-[0.42em] tracking-normal">{balance.balance.ticker}</span>
+          </>
+        ) : (
+          'Unknown address'
+        )
+      }
       title={
         chainId === 'vrm' && isVeriumPoolPayoutAddress(result.address) ? (
           <VrmAddressLabel address={result.address} maxLength={28} />
@@ -62,9 +73,6 @@ export function AddressHero({ chainId, result }: { chainId: ChainId; result: Add
                   </Link>
                 </span>
               ) : null}
-              <span className="text-sm font-semibold tabular-nums text-fg">
-                {balance.balance.amount} {balance.balance.ticker}
-              </span>
             </div>
           ) : null}
         </div>

@@ -1,5 +1,4 @@
 import { AddressDetailLive } from '@/components/explorer/address/AddressDetailLive';
-import { BcPageHeader } from '@/components/explorer/BlockchairUi';
 import { Breadcrumb } from '@/components/explorer/Breadcrumb';
 import { AlertBanner } from '@/components/explorer/ExplorerUi';
 import { getAddress } from '@/lib/api/indexer';
@@ -34,7 +33,7 @@ export async function AddressDetailPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-chain={chainId}>
       <Breadcrumb
         items={[
           { label: chain.name, href: chain.exploreHref! },
@@ -48,13 +47,6 @@ export async function AddressDetailPage({
               ),
           },
         ]}
-      />
-
-      <BcPageHeader
-        title="Address"
-        subtitle={
-          result.found ? `${chain.name} address activity and holdings.` : 'Address not found.'
-        }
       />
 
       {!result.found ? (

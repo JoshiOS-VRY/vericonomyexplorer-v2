@@ -53,7 +53,7 @@ export default async function LeaderboardPage({
 
   if (!leaderboard.enabled && leaderboard.message) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6" data-chain="vrm">
         <PageHero title="Verium Leaderboard" subtitle="Transfer activity by period." />
         <AlertBanner title="Leaderboard Disabled">
           {formatExplorerUserMessage(leaderboard.message)}
@@ -63,7 +63,7 @@ export default async function LeaderboardPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-chain="vrm">
       <PageHero title="Verium Leaderboard" subtitle="Address transfer activity by period." />
       <div className="flex flex-wrap gap-2">
         {filters.map((filter) => {

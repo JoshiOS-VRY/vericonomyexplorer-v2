@@ -23,6 +23,7 @@ import { useChartTheme } from '@/hooks/useChartTheme';
 import { CHART_ANIMATION, CHART_MARGINS } from '@/lib/chartVisuals';
 import { fetchMarketHistoryClient } from '@/lib/insights/marketHistory';
 import { formatChartAxisDate } from '@/lib/chartDates';
+import { getChainChartColor } from '@/lib/resolveCssColor';
 import {
   formatInsightsFooter,
   getChainAccentVar,
@@ -30,10 +31,9 @@ import {
 } from '@/lib/insightsChartConfig';
 import type { AddressBalanceHistoryPeriodId } from '@/lib/api/types';
 
-const SERIES_COLOR = '#418bca';
-
 export function InsightsMarketChart({ chainId }: { chainId: 'vrm' | 'vrc' }) {
   const colors = useChartTheme();
+  const seriesColor = getChainChartColor(chainId);
   const accentVar = getChainAccentVar(chainId);
   const grid = chartGridProps(colors);
   const xAxis = chartXAxisProps(colors);
@@ -131,7 +131,7 @@ export function InsightsMarketChart({ chainId }: { chainId: 'vrm' | 'vrc' }) {
                 content={
                   <ThemedChartTooltip
                     colors={colors}
-                    accentColor={SERIES_COLOR}
+                    accentColor={seriesColor}
                     valueFormatter={(value) => formatPrice(value)}
                   />
                 }
@@ -140,14 +140,14 @@ export function InsightsMarketChart({ chainId }: { chainId: 'vrm' | 'vrc' }) {
                 type="monotone"
                 dataKey="value"
                 name={currency.toUpperCase()}
-                stroke={SERIES_COLOR}
-                fill={SERIES_COLOR}
+                stroke={seriesColor}
+                fill={seriesColor}
                 fillOpacity={0.18}
                 strokeWidth={2}
                 dot={false}
                 activeDot={{
                   r: 4,
-                  fill: SERIES_COLOR,
+                  fill: seriesColor,
                   stroke: colors.bgPanel,
                   strokeWidth: 2,
                 }}

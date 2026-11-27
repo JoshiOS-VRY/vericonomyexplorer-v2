@@ -59,7 +59,7 @@ export async function BlockDetailPage({
   const block = result.block;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4" data-chain={chainId}>
       <Breadcrumb
         items={[
           { label: chain.name, href: chain.exploreHref! },

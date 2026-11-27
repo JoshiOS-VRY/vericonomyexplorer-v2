@@ -78,7 +78,7 @@ export function VrcChainDashboard({
   const richlistSupply = resolveRichlistTotalSupply(network.supply, market);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-chain="vrc">
       <ChainExplorerHero
         chainId="vrc"
         health={summary.health}

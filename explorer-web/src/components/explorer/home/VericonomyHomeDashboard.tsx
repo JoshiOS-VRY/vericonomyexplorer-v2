@@ -6,8 +6,6 @@ import { LiveRelativeTime } from '@/components/explorer/LiveRelativeTime';
 import { BcPanel, BcStat, BcStatGrid } from '@/components/explorer/BlockchairUi';
 import { VrmAddressLabel } from '@/components/explorer/address/VrmAddressLink';
 import { FeatureTile, RankList, StatusDot, formatHeight } from '@/components/explorer/ExplorerUi';
-import { BinaryChainActivity } from '@/components/explorer/home/BinaryChainActivity';
-import { BinaryChainHero } from '@/components/explorer/home/BinaryChainHero';
 import { ChainMarketCard } from '@/components/explorer/home/ChainMarketCard';
 import { ChainNetworkCard } from '@/components/explorer/home/ChainNetworkCard';
 import { LiveBlocksFeed } from '@/components/explorer/home/LiveBlocksFeed';

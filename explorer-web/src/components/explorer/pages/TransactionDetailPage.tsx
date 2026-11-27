@@ -40,7 +40,7 @@ export async function TransactionDetailPage({ chainId, txid }: { chainId: ChainI
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4" data-chain={chainId}>
       <Breadcrumb
         items={[
           { label: chain.name, href: chain.exploreHref! },

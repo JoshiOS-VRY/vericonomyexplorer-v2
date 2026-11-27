@@ -4,51 +4,53 @@
 @source "../**/*.{js,ts,jsx,tsx,mdx}";
 
 /*
- * Verium desktop theme tokens — aligned with verium/desktop/verium-app/src/index.css
- * Dark = default (:root). Light = `.light` on <html>.
+ * Assay desk. Dark ink is the default. Light is warm paper.
+ * Verium is brass. VeriCoin is verdigris. Those are the only saturated accents.
  */
 :root {
-  --bg: rgb(7 10 15);
-  --bg-subtle: rgb(11 16 24);
-  --bg-panel: rgb(26 34 48);
-  --fg: rgb(226 232 240);
-  --fg-muted: rgb(148 163 184);
-  --fg-subtle: rgb(100 116 139);
-  --border: rgb(30 41 59);
-  --border-strong: rgb(51 65 85);
-  --accent: rgb(65 139 202);
-  --accent-fg: rgb(240 249 255);
-  /* Verium: primary #46505a, ternary #586a7a */
-  --chain-vrm: rgb(70 80 90);
-  --chain-vrm-hover: rgb(88 106 122);
-  /* Vericoin: primary #418bca, secondary #032c57 */
-  --chain-vrc: rgb(65 139 202);
-  --chain-vrc-hover: rgb(3 44 87);
-  --chain-btn-fg: rgb(255 255 255);
-  --success: rgb(53 155 55);
-  --warning: rgb(245 158 11);
-  --danger: rgb(233 58 93);
+  --bg: rgb(12 13 11);
+  --bg-subtle: rgb(20 21 18);
+  --bg-panel: rgb(28 29 25);
+  --fg: rgb(242 236 224);
+  --fg-muted: rgb(186 176 160);
+  --fg-subtle: rgb(138 129 117);
+  --border: rgb(48 46 40);
+  --border-strong: rgb(72 68 58);
+  --accent: rgb(232 220 196);
+  --accent-fg: rgb(22 18 12);
+  --chain-vrm: rgb(214 178 94);
+  --chain-vrm-hover: rgb(232 201 122);
+  --chain-vrm-soft: rgb(214 178 94 / 0.16);
+  --chain-vrc: rgb(62 207 178);
+  --chain-vrc-hover: rgb(110 224 198);
+  --chain-vrc-soft: rgb(62 207 178 / 0.16);
+  --chain-btn-fg: rgb(18 16 12);
+  --success: rgb(126 176 104);
+  --warning: rgb(214 154 74);
+  --danger: rgb(214 92 92);
 }
 
 .light {
-  --bg: rgb(236 239 245);
-  --bg-subtle: rgb(248 249 252);
-  --bg-panel: rgb(255 255 255);
-  --fg: rgb(28 32 38);
-  --fg-muted: rgb(92 100 112);
-  --fg-subtle: rgb(130 138 152);
-  --border: rgb(220 225 234);
-  --border-strong: rgb(198 205 218);
-  --accent: rgb(0 102 204);
-  --accent-fg: rgb(255 255 255);
-  --chain-vrm: rgb(70 80 90);
-  --chain-vrm-hover: rgb(88 106 122);
-  --chain-vrc: rgb(65 139 202);
-  --chain-vrc-hover: rgb(3 44 87);
-  --chain-btn-fg: rgb(255 255 255);
-  --success: rgb(22 132 41);
-  --warning: rgb(217 119 6);
-  --danger: rgb(220 38 76);
+  --bg: rgb(245 240 230);
+  --bg-subtle: rgb(250 246 238);
+  --bg-panel: rgb(255 252 246);
+  --fg: rgb(28 24 18);
+  --fg-muted: rgb(90 78 62);
+  --fg-subtle: rgb(130 116 98);
+  --border: rgb(220 210 194);
+  --border-strong: rgb(196 184 164);
+  --accent: rgb(122 86 28);
+  --accent-fg: rgb(255 250 242);
+  --chain-vrm: rgb(138 98 32);
+  --chain-vrm-hover: rgb(112 76 20);
+  --chain-vrm-soft: rgb(138 98 32 / 0.12);
+  --chain-vrc: rgb(15 122 104);
+  --chain-vrc-hover: rgb(10 96 82);
+  --chain-vrc-soft: rgb(15 122 104 / 0.12);
+  --chain-btn-fg: rgb(255 250 242);
+  --success: rgb(22 110 48);
+  --warning: rgb(156 90 16);
+  --danger: rgb(168 42 42);
 }
 
 @theme inline {
@@ -65,15 +67,24 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-chain-vrm: var(--chain-vrm);
+  --color-chain-vrc: var(--chain-vrc);
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 @layer base {
   html,
   body {
     @apply h-full bg-bg text-fg antialiased;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -1024,6 +1035,24 @@ html:not(.light)
   box-shadow: inset 3px 0 0 var(--block-chain-accent, var(--accent));
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .block-chain-table-row--latest,
+  .block-chain-mobile-card--latest {
+    animation: block-arrive 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes block-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .block-chain-mobile-card {
   padding: 0.75rem 1rem;
   background: transparent;
@@ -1196,11 +1225,7 @@ li[role='presentation'] + .search-dropdown-section {
 }
 
 .insights-chart-frame-glow {
-  background: radial-gradient(
-    ellipse 90% 60% at 50% 110%,
-    color-mix(in srgb, var(--chart-accent) 14%, transparent),
-    transparent 72%
-  );
+  display: none;
 }
 
 .insights-chart-panel-vrm > div:first-child,
@@ -1538,5 +1563,202 @@ html:not(.light) .richlist-rank--silver {
 }
 
 html:not(.light) .richlist-rank--bronze {
-  color: rgb(251 191 36);
+  color: rgb(214 154 74);
+}
+
+/* ── Assay desk ── */
+.desk-header {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.desk-nav-active {
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  background: transparent;
+}
+
+.desk-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.desk-search input {
+  height: 2.5rem;
+  background: var(--bg);
+  border-color: var(--border-strong);
+}
+
+.desk-search button[type='button']:not([aria-label='Clear search']) {
+  height: 2.5rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desk-main {
+    animation: desk-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes desk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.chain-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chain-mark, var(--border)) 55%, transparent);
+}
+
+.chain-mark--vrm {
+  --chain-mark: var(--chain-vrm);
+}
+
+.chain-mark--vrc {
+  --chain-mark: var(--chain-vrc);
+}
+
+.desk-figure__label,
+.desk-kicker {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.desk-figure__value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+
+.desk-surface {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--bg-panel);
+}
+
+.desk-surface--vrm {
+  box-shadow: inset 3px 0 0 var(--chain-vrm);
+}
+
+.desk-surface--vrc {
+  box-shadow: inset 3px 0 0 var(--chain-vrc);
+}
+
+.desk-intro h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+}
+
+.assay-stage {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--bg-panel);
+}
+
+@media (min-width: 1280px) {
+  .assay-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.assay-stage > .chain-hub-section {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.assay-stage > .chain-hub-section--accent {
+  border-top: 0;
+  box-shadow: inset 3px 0 0 var(--block-chain-accent, var(--accent));
+}
+
+.assay-stage > .chain-hub-section + .chain-hub-section {
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 1280px) {
+  .assay-stage > .chain-hub-section + .chain-hub-section {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+
+.chain-hub-section__height-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.richlist-share-track {
+  grid-column: 1 / -1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--richlist-accent) 18%, transparent);
+}
+
+.richlist-share-track > span {
+  display: block;
+  height: 100%;
+  background: var(--richlist-accent);
+}
+
+.wallet-panel.desk-entity {
+  box-shadow: inset 3px 0 0 var(--entity-accent, var(--accent));
+}
+
+.desk-entity__figure {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+[data-chain='vrm'] a:not(.verium-pool-badge):not(.chain-explore-btn),
+[data-chain='vrm'] a:not(.verium-pool-badge):not(.chain-explore-btn):hover {
+  color: var(--chain-vrm);
+}
+
+[data-chain='vrc'] a:not(.verium-pool-badge):not(.chain-explore-btn),
+[data-chain='vrc'] a:not(.verium-pool-badge):not(.chain-explore-btn):hover {
+  color: var(--chain-vrc);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 85%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-main,
+  .block-chain-table-row--latest,
+  .block-chain-mobile-card--latest {
+    animation: none;
+  }
 }

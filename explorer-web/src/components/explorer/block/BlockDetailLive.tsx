@@ -93,6 +93,7 @@ export function BlockDetailLive({
   return (
     <>
       <BlockDetailHero
+        chainId={chainId}
         height={block.height}
         hash={block.hash}
         blockTime={blockTime}
