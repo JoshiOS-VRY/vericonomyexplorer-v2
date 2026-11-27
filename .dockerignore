@@ -69,3 +69,5 @@ screenshots/
 # Build artifacts
 dist/
 build/
+.next/
+explorer-web/.next/

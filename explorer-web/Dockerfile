@@ -29,7 +29,7 @@ ENV VCEXP_FAST_API_HOST=explorer-fast-api
 ENV VCEXP_FAST_API_PORT=3003
 ENV BTCEXP_HOST=explorer-express
 ENV BTCEXP_PORT=3002
-RUN npm run build:network-metrics && npx next build
+RUN npm run build:network-metrics && npx next build --webpack
 
 FROM node:20-alpine AS runner
 
