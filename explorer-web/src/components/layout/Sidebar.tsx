@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { sidebarNav } from '@/components/layout/navLinks';
 import { isNavLinkActive } from '@/lib/navUtils';
 import { cn } from '@/lib/utils';
@@ -149,11 +148,12 @@ export function Sidebar({ pathname }: { pathname: string }) {
   return (
     <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-bg-subtle lg:sticky lg:top-0 lg:flex lg:h-screen">
       <div className="flex items-center gap-3 px-4 py-4">
-        <Image
-          src="/img/vericonomy/vericonomylogo.png"
+        <img
+          src="/img/vericonomy/vericonomy-mark.png"
           alt="Vericonomy"
           width={36}
           height={36}
+          decoding="async"
           className="h-9 w-9 shrink-0 rounded-lg object-contain"
         />
         <div className="min-w-0 leading-tight">

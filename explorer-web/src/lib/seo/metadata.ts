@@ -106,8 +106,8 @@ export const rootMetadata: Metadata = {
     description: SITE_TAGLINE,
   },
   icons: {
-    icon: [{ url: '/img/vericonomy/vericonomylogo.png', type: 'image/png' }],
-    apple: [{ url: '/img/vericonomy/vericonomylogo.png', type: 'image/png' }],
+    icon: [{ url: '/img/vericonomy/vericonomy-mark.png', type: 'image/png', sizes: '192x192' }],
+    apple: [{ url: '/img/vericonomy/vericonomy-mark.png', type: 'image/png', sizes: '192x192' }],
   },
   robots: {
     index: true,

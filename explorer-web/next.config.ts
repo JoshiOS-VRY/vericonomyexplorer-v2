@@ -37,6 +37,14 @@ function resolveSiteUrl(): string {
 const nextConfig: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: repoRoot,
+  // Keep fetch results in the 50MB memory cache only. Next never deletes
+  // .next/cache/fetch-cache, and production mounts that directory on a small
+  // tmpfs. Once the inodes are gone, every request fails the write, the
+  // process pegs a core, and the site — including the logo — stops answering.
+  cacheMaxMemorySize: 50 * 1024 * 1024,
+  experimental: {
+    isrFlushToDisk: false,
+  },
   transpilePackages: ['@vericonomy/network-metrics'],
   turbopack: {
     root: repoRoot,

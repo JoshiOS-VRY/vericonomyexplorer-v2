@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { CHAIN_EXPLORERS, type ChainId } from '@/lib/chainDisplay';
 import { cn } from '@/lib/utils';
 
@@ -22,11 +21,12 @@ export function ChainMark({
 
   return (
     <span className={cn('chain-mark shrink-0', `chain-mark--${chainId}`, dim.box, className)}>
-      <Image
+      <img
         src={config.logo}
         alt=""
         width={dim.image}
         height={dim.image}
+        decoding="async"
         className="object-contain"
       />
     </span>

@@ -12,14 +12,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#0c0d0b',
     icons: [
       {
-        src: '/img/vericonomy/vericonomylogo.png',
-        sizes: '512x512',
+        src: '/img/vericonomy/vericonomy-mark.png',
+        sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/img/vericonomy/vericonomylogo.png',
-        sizes: '180x180',
+        src: '/img/vericonomy/vericonomy-mark.png',
+        sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },

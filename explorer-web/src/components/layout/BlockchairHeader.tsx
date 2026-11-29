@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
@@ -286,11 +285,13 @@ export function BlockchairHeader({
     <header className="desk-header sticky top-0 z-40">
       <div className="desk-bar mx-auto max-w-[1720px] px-4 py-3 sm:px-8">
         <Link href="/" prefetch className="desk-bar__brand flex min-w-0 items-center gap-2.5">
-          <Image
-            src="/img/vericonomy/vericonomylogo.png"
+          <img
+            src="/img/vericonomy/vericonomy-mark.png"
             alt=""
             width={36}
             height={36}
+            decoding="sync"
+            fetchPriority="high"
             className="h-9 w-9 shrink-0 object-contain"
           />
           <span className="truncate font-display text-lg leading-none text-fg">Vericonomy</span>

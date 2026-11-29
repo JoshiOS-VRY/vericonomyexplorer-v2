@@ -1,4 +1,7 @@
-FROM node:20-alpine AS deps
+# Node 20 never received the TransformStream cancel/write fix (nodejs#62040,
+# released in 24.15). Disconnects during a streamed page were throwing
+# "transformAlgorithm is not a function" and stalling the server.
+FROM node:24-alpine AS deps
 
 WORKDIR /app
 
@@ -10,7 +13,7 @@ COPY explorer-web/package.json explorer-web/package-lock.json ./explorer-web/
 WORKDIR /app/explorer-web
 RUN npm ci
 
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -31,7 +34,7 @@ ENV BTCEXP_HOST=explorer-express
 ENV BTCEXP_PORT=3002
 RUN npm run build:network-metrics && npx next build --webpack
 
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 ENV NODE_ENV=production
