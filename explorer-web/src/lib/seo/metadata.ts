@@ -144,6 +144,13 @@ export const staticPageSeo: Record<string, PageSeoInput> = {
     path: '/',
     keywords: ['official Verium explorer', 'official VeriCoin explorer', 'live blockchain data'],
   },
+  status: {
+    title: 'System status',
+    description:
+      'Live Vericonomy explorer status — node height, index lag, trust checks, peers, and API health for Verium and VeriCoin.',
+    path: '/status',
+    keywords: ['explorer status', 'indexer health', 'Verium sync', 'VeriCoin node status'],
+  },
   insights: {
     title: 'Network Insights',
     description:

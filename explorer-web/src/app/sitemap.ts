@@ -11,6 +11,7 @@ const PUBLIC_ROUTES: {
   { path: '/vrm', changeFrequency: 'hourly', priority: 0.95 },
   { path: '/vrc', changeFrequency: 'hourly', priority: 0.95 },
   { path: '/insights', changeFrequency: 'daily', priority: 0.85 },
+  { path: '/status', changeFrequency: 'hourly', priority: 0.7 },
   { path: '/search', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/vrm/richlist', changeFrequency: 'daily', priority: 0.8 },
   { path: '/vrc/richlist', changeFrequency: 'daily', priority: 0.8 },

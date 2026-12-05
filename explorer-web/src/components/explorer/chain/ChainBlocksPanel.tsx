@@ -4,6 +4,12 @@ import { ChevronLeft, ChevronRight, Loader2, Radio } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LiveRelativeTime } from '@/components/explorer/LiveRelativeTime';
 import { BcPanel, BcTableLink } from '@/components/explorer/BlockchairUi';
+import {
+  CopyHashButton,
+  DifficultyNote,
+  PaceNote,
+  TipPill,
+} from '@/components/explorer/block/BlockDecor';
 import { ExtractedByCell } from '@/components/explorer/block/ExtractedByCell';
 import { formatHeight } from '@/components/explorer/ExplorerUi';
 import { Button } from '@/components/ui/Button';
@@ -11,21 +17,35 @@ import { useBlocksPanelPageSize } from '@/hooks/useBlocksPanelPageSize';
 import { useLatestBlocksPoll } from '@/hooks/useLatestBlocksPoll';
 import type { IndexedBlock, Paging } from '@/lib/api/types';
 import { fetchBlocksPageClient } from '@/lib/api/client';
+import { tipDecor, type TipDecor } from '@/lib/blockSignals';
 import { CHAIN_BLOCKS_PANEL_MAX_ROWS, CHAIN_BLOCKS_PANEL_MIN_ROWS } from '@/lib/chainBlocksDisplay';
 import type { ChainId } from '@/lib/chainDisplay';
 import { formatPercent } from '@/lib/formatMarket';
 import { cn, formatDifficulty } from '@/lib/utils';
 
-function BlockTableRow({ block, chainId }: { block: IndexedBlock; chainId: ChainId }) {
+function BlockTableRow({
+  block,
+  chainId,
+  decor,
+}: {
+  block: IndexedBlock;
+  chainId: ChainId;
+  decor?: TipDecor;
+}) {
   return (
-    <tr>
+    <tr className={cn(decor && 'bc-row--tip')}>
       <td>
-        <BcTableLink href={`/${chainId}/block/${block.height}`} className="tabular-nums">
-          {formatHeight(block.height)}
-        </BcTableLink>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <BcTableLink href={`/${chainId}/block/${block.height}`} className="tabular-nums">
+            {formatHeight(block.height)}
+          </BcTableLink>
+          {decor ? <TipPill /> : null}
+          <CopyHashButton value={block.hash} />
+        </div>
       </td>
       <td className="bc-col-age text-fg-muted">
         <LiveRelativeTime time={block.time} interval="second" fixedWidth />
+        {decor?.pace ? <PaceNote pace={decor.pace} /> : null}
       </td>
       <td className="text-right tabular-nums text-fg-muted">{formatHeight(block.txCount)}</td>
       <td className="text-right tabular-nums text-fg-muted">
@@ -36,13 +56,15 @@ function BlockTableRow({ block, chainId }: { block: IndexedBlock; chainId: Chain
       </td>
       <td className="text-right tabular-nums text-fg-muted">
         {block.difficulty ? formatDifficulty(block.difficulty) : '—'}
+        {decor?.difficulty ? <DifficultyNote shift={decor.difficulty} /> : null}
       </td>
-      <td className="min-w-[8rem] max-w-[14rem]">
-        <div className="min-w-0 truncate">
+      <td className="min-w-[8rem] max-w-[16rem]">
+        <div className="min-w-0">
           {chainId === 'vrm' ? (
             <ExtractedByCell
               block={block}
               chainId={chainId}
+              streak={decor?.streak}
               className="text-sm font-medium text-accent hover:underline"
             />
           ) : (
@@ -115,6 +137,7 @@ export function ChainBlocksPanel({
   );
 
   const blocks = offset === 0 ? livePageBlocks : pagedBlocks;
+  const latestDecor = offset === 0 && !behindTip ? tipDecor(blocks) : null;
   const activePaging = offset === 0 ? livePaging : paging;
 
   useEffect(() => {
@@ -225,8 +248,13 @@ export function ChainBlocksPanel({
               </tr>
             </thead>
             <tbody>
-              {blocks.map((block) => (
-                <BlockTableRow key={block.hash} block={block} chainId={chainId} />
+              {blocks.map((block, index) => (
+                <BlockTableRow
+                  key={block.hash}
+                  block={block}
+                  chainId={chainId}
+                  decor={index === 0 ? (latestDecor ?? undefined) : undefined}
+                />
               ))}
             </tbody>
           </table>

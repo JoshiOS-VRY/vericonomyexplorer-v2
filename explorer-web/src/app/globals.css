@@ -1004,8 +1004,124 @@
   flex-shrink: 0;
 }
 
-.block-chain-table-wrap .bc-table tbody tr.block-chain-table-row--latest td:first-child {
-  box-shadow: inset 3px 0 0 var(--block-chain-accent, var(--accent));
+.block-chain-table-row--latest,
+.bc-row--tip {
+  background: color-mix(in srgb, var(--block-chain-accent, var(--chain-vrm)) 12%, transparent);
+}
+
+.block-chain-table-wrap .bc-table tbody tr.block-chain-table-row--latest td:first-child,
+.bc-row--tip td:first-child {
+  box-shadow: inset 3px 0 0 var(--block-chain-accent, var(--chain-vrm));
+}
+
+[data-chain='vrc'] .block-chain-table-row--latest,
+[data-chain='vrc'] .bc-row--tip {
+  background: color-mix(in srgb, var(--chain-vrc) 12%, transparent);
+}
+
+[data-chain='vrc'] .bc-row--tip td:first-child,
+[data-chain='vrc'] .block-chain-table-row--latest td:first-child {
+  box-shadow: inset 3px 0 0 var(--chain-vrc);
+}
+
+.tip-pill,
+.miner-rank,
+.finder-streak {
+  flex-shrink: 0;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 0.22rem 0.38rem;
+  text-transform: uppercase;
+}
+
+.tip-pill {
+  background: var(--block-chain-accent, var(--chain-vrm));
+  color: var(--bg);
+}
+
+[data-chain='vrc'] .tip-pill {
+  background: var(--chain-vrc);
+}
+
+.miner-rank {
+  border: 1px solid color-mix(in srgb, var(--chain-vrm) 40%, var(--border));
+  background: color-mix(in srgb, var(--chain-vrm) 14%, transparent);
+  color: var(--chain-vrm);
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-weight: 500;
+}
+
+.miner-rank--top {
+  border-color: transparent;
+  background: var(--chain-vrm);
+  color: var(--bg);
+}
+
+.finder-streak {
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border));
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  color: var(--warning);
+}
+
+.finder-line {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.finder-line__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tip-note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tip-note--quick,
+.tip-note--easier {
+  color: var(--success);
+}
+
+.tip-note--quiet,
+.tip-note--harder {
+  color: var(--warning);
+}
+
+.copy-hash {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  color: var(--fg-subtle);
+}
+
+.copy-hash:hover,
+.copy-hash:focus-visible {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.copy-hash--done {
+  color: var(--success);
+}
+
+.block-chain-mobile-card--latest {
+  box-shadow: inset 3px 0 0 var(--block-chain-accent, var(--chain-vrm));
 }
 
 @media (prefers-reduced-motion: no-preference) {

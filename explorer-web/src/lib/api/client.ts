@@ -1,14 +1,17 @@
 import type {
   AddressUtxosResult,
+  ApiServiceHealth,
   BlockResult,
   BlocksPageResult,
   ChainSummary,
   HomeMarketPayload,
   HomeNetworkPayload,
   IndexedBlock,
+  IndexerHealth,
   MinerBlockDistributionResult,
   MinersLeaderboardResult,
   MinerShareTrendResult,
+  PeersResult,
   RichlistResult,
   TransactionResult,
 } from '@/lib/api/types';
@@ -162,6 +165,18 @@ export async function fetchHomeMarket(): Promise<HomeMarketPayload> {
 
 export async function fetchHomeNetwork(): Promise<HomeNetworkPayload> {
   return clientApiFetch<HomeNetworkPayload>('/home/network');
+}
+
+export async function fetchIndexerHealthClient(): Promise<IndexerHealth> {
+  return clientApiFetch<IndexerHealth>('/indexer/status');
+}
+
+export async function fetchPeersClient(chainId: string, limit = 8): Promise<PeersResult> {
+  return clientApiFetch<PeersResult>(`/${chainId}/peers?limit=${limit}`);
+}
+
+export async function fetchApiHealthClient(): Promise<ApiServiceHealth> {
+  return clientApiFetch<ApiServiceHealth>('/health');
 }
 
 export async function fetchMinersLeaderboardClient(

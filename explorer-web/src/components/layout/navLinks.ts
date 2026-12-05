@@ -105,5 +105,6 @@ export const sidebarNav: SidebarItem[] = [
     prefix: true,
     section: 'data',
   },
+  { href: '/status', label: 'Status', icon: 'api', prefix: true, section: 'data' },
   { href: '/api/docs', label: 'API', icon: 'api', section: 'data' },
 ];

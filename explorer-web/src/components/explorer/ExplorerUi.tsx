@@ -20,12 +20,13 @@ export function StatusDot({
   tone = 'accent',
   pulse = false,
 }: {
-  tone?: 'success' | 'warning' | 'accent' | 'neutral';
+  tone?: 'success' | 'warning' | 'danger' | 'accent' | 'neutral';
   pulse?: boolean;
 }) {
   const colors = {
     success: 'bg-success',
     warning: 'bg-warning',
+    danger: 'bg-danger',
     accent: 'bg-accent',
     neutral: 'bg-fg-subtle',
   };

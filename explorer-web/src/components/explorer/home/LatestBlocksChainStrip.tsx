@@ -6,6 +6,12 @@ import { ChainMark } from '@/components/ui/ChainMark';
 import { Figure } from '@/components/ui/Figure';
 import { LiveRelativeTime } from '@/components/explorer/LiveRelativeTime';
 import { BcTableLink } from '@/components/explorer/BlockchairUi';
+import {
+  CopyHashButton,
+  DifficultyNote,
+  PaceNote,
+  TipPill,
+} from '@/components/explorer/block/BlockDecor';
 import { ExtractedByCell } from '@/components/explorer/block/ExtractedByCell';
 import { formatHeight } from '@/components/explorer/ExplorerUi';
 import { ChainMarketCard } from '@/components/explorer/home/ChainMarketCard';
@@ -20,6 +26,7 @@ import type {
 } from '@/lib/api/types';
 import { LATEST_BLOCKS_COUNT, LATEST_BLOCKS_STRIP_COUNT } from '@/lib/chainBlocksDisplay';
 import { CHAIN_EXPLORERS, getChainTipHeight, isChainAtTip, type ChainId } from '@/lib/chainDisplay';
+import { tipDecor, type TipDecor } from '@/lib/blockSignals';
 import { isOptimisticTipBlock } from '@/lib/liveBlocksMerge';
 import { formatPercent } from '@/lib/formatMarket';
 import { isVeriumPoolExtracted } from '@/lib/veriumPoolExtracted';
@@ -59,6 +66,7 @@ export function ChainHubSection({
   const displayHeight = chainHeight ?? getChainTipHeight(health);
   const stripBlocks = [...displayBlocks.slice(0, LATEST_BLOCKS_STRIP_COUNT)].reverse();
   const tableRows = displayBlocks.slice(0, LATEST_BLOCKS_COUNT);
+  const latestDecor = tipDecor(tableRows);
   const producerColumnLabel = chainId === 'vrm' ? 'Extracted by' : 'Interest';
 
   return (
@@ -95,7 +103,7 @@ export function ChainHubSection({
         <div className="flex shrink-0 flex-col items-end gap-3">
           <Figure
             chainId={chainId}
-            label="Height"
+            label="Latest height"
             value={formatHeight(displayHeight)}
             valueClassName={heightPulse ? 'live-height-pulse' : undefined}
             hint={
@@ -185,6 +193,7 @@ export function ChainHubSection({
                   producerColumnLabel={producerColumnLabel}
                   blockHref={config.blockHref?.(block.height)}
                   isNewest={index === 0}
+                  decor={index === 0 ? latestDecor : undefined}
                 />
               ))}
             </div>
@@ -238,6 +247,7 @@ export function ChainHubSection({
                       chainId={chainId}
                       blockHref={config.blockHref?.(block.height)}
                       isNewest={index === 0}
+                      decor={index === 0 ? latestDecor : undefined}
                     />
                   ))}
                 </tbody>
@@ -362,12 +372,14 @@ function BlockChainMobileCard({
   producerColumnLabel,
   blockHref,
   isNewest = false,
+  decor,
 }: {
   block: IndexedBlock;
   chainId: ChainId;
   producerColumnLabel: string;
   blockHref?: string;
   isNewest?: boolean;
+  decor?: TipDecor;
 }) {
   const hashShort = formatBlockHashShort(block.hash);
   const indexing = isOptimisticTipBlock(block, chainId);
@@ -393,34 +405,39 @@ function BlockChainMobileCard({
           ) : (
             <span className="tabular-nums text-fg">{formatHeight(block.height)}</span>
           )}
+          {isNewest ? <TipPill /> : null}
         </div>
         <div className="text-right">
           <span className="block-chain-mobile-card__label">Mined</span>
           <div className="text-sm text-fg-muted">
             <LiveRelativeTime time={block.time} interval="second" fixedWidth />
           </div>
+          {decor?.pace ? <PaceNote pace={decor.pace} /> : null}
         </div>
       </div>
 
       <div className="block-chain-mobile-card__row">
         <span className="block-chain-mobile-card__label">Hash</span>
-        {blockHref ? (
-          <BcTableLink
-            href={blockHref}
-            className="block-chain-table__hash-link tabular-nums"
-            prefetch
-            title={block.hash}
-          >
-            {hashShort}
-          </BcTableLink>
-        ) : (
-          <span
-            className="block-chain-table__hash-link tabular-nums text-fg-muted"
-            title={block.hash}
-          >
-            {hashShort}
-          </span>
-        )}
+        <span className="inline-flex min-w-0 items-center gap-1">
+          {blockHref ? (
+            <BcTableLink
+              href={blockHref}
+              className="block-chain-table__hash-link tabular-nums"
+              prefetch
+              title={block.hash}
+            >
+              {hashShort}
+            </BcTableLink>
+          ) : (
+            <span
+              className="block-chain-table__hash-link tabular-nums text-fg-muted"
+              title={block.hash}
+            >
+              {hashShort}
+            </span>
+          )}
+          <CopyHashButton value={block.hash} />
+        </span>
       </div>
 
       <div className="block-chain-mobile-card__row">
@@ -433,6 +450,7 @@ function BlockChainMobileCard({
               <ExtractedByCell
                 block={block}
                 chainId={chainId}
+                streak={decor?.streak}
                 className={
                   isVeriumPoolExtracted(block)
                     ? undefined
@@ -477,6 +495,7 @@ function BlockChainMobileCard({
             ) : (
               '—'
             )}
+            {decor?.difficulty ? <DifficultyNote shift={decor.difficulty} /> : null}
           </div>
         </div>
       </div>
@@ -489,11 +508,13 @@ function BlockChainTableRow({
   chainId,
   blockHref,
   isNewest = false,
+  decor,
 }: {
   block: IndexedBlock;
   chainId: ChainId;
   blockHref?: string;
   isNewest?: boolean;
+  decor?: TipDecor;
 }) {
   const hashShort = formatBlockHashShort(block.hash);
   const indexing = isOptimisticTipBlock(block, chainId);
@@ -521,29 +542,33 @@ function BlockChainTableRow({
           ) : (
             <span className="tabular-nums text-fg">{formatHeight(block.height)}</span>
           )}
+          {isNewest ? <TipPill /> : null}
         </div>
       </td>
       <td
         data-label="Hash"
         className="block-chain-table__col block-chain-table__col--hash block-chain-table__cell-clip"
       >
-        {blockHref ? (
-          <BcTableLink
-            href={blockHref}
-            className="block-chain-table__hash-link tabular-nums"
-            prefetch
-            title={block.hash}
-          >
-            {hashShort}
-          </BcTableLink>
-        ) : (
-          <span
-            className="block-chain-table__hash-link tabular-nums text-fg-muted"
-            title={block.hash}
-          >
-            {hashShort}
-          </span>
-        )}
+        <span className="inline-flex min-w-0 items-center gap-1">
+          {blockHref ? (
+            <BcTableLink
+              href={blockHref}
+              className="block-chain-table__hash-link tabular-nums"
+              prefetch
+              title={block.hash}
+            >
+              {hashShort}
+            </BcTableLink>
+          ) : (
+            <span
+              className="block-chain-table__hash-link tabular-nums text-fg-muted"
+              title={block.hash}
+            >
+              {hashShort}
+            </span>
+          )}
+          <CopyHashButton value={block.hash} />
+        </span>
       </td>
       <td
         data-label={chainId === 'vrm' ? 'Extracted by' : 'Interest'}
@@ -557,6 +582,7 @@ function BlockChainTableRow({
               <ExtractedByCell
                 block={block}
                 chainId={chainId}
+                streak={decor?.streak}
                 className={
                   isVeriumPoolExtracted(block)
                     ? undefined
@@ -578,6 +604,8 @@ function BlockChainTableRow({
         className="block-chain-table__col block-chain-table__col--age text-fg-muted"
       >
         <LiveRelativeTime time={block.time} interval="second" fixedWidth />
+        {decor?.pace ? <PaceNote pace={decor.pace} /> : null}
+        {decor?.difficulty ? <DifficultyNote shift={decor.difficulty} /> : null}
       </td>
       <td
         data-label="Txs"

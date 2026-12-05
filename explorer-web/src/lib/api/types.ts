@@ -507,6 +507,12 @@ export interface IndexerHealth {
   chains: ChainHealth[];
 }
 
+export interface ApiServiceHealth {
+  ok?: boolean;
+  service?: string;
+  database?: string;
+}
+
 export interface ApiError {
   success: false;
   error: string;

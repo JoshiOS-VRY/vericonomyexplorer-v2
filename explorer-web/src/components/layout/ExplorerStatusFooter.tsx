@@ -44,6 +44,9 @@ export function ExplorerStatusFooter() {
           <FooterChain chainId="vrc" snap={vrc} />
         </div>
         <div className="flex items-center gap-4 text-fg-subtle">
+          <Link href="/status" className="hover:text-fg">
+            Status
+          </Link>
           <Link href="/api/docs" className="hover:text-fg">
             API
           </Link>

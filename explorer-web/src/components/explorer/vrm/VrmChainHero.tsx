@@ -64,7 +64,9 @@ export function ChainExplorerHero({
               {formatHeight(chainHeight)}
             </div>
             {tipBlock ? (
-              <p className="mt-1 text-xs text-fg-subtle">Block {formatHeight(tipBlock.height)}</p>
+              <p className="mt-1 text-xs text-fg-subtle">
+                Latest block {formatHeight(tipBlock.height)}
+              </p>
             ) : null}
           </div>
         ) : null}
