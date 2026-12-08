@@ -15,8 +15,6 @@ import {
 import { ExtractedByCell } from '@/components/explorer/block/ExtractedByCell';
 import { formatHeight } from '@/components/explorer/ExplorerUi';
 import { ChainHubMetricLine } from '@/components/explorer/home/ChainHubMetricLine';
-import { ChainMarketCard } from '@/components/explorer/home/ChainMarketCard';
-import { ChainNetworkCard } from '@/components/explorer/home/ChainNetworkCard';
 import { useLatestBlocksPoll } from '@/hooks/useLatestBlocksPoll';
 import type {
   ChainMarket,
@@ -44,7 +42,7 @@ export interface ChainHubSectionProps {
   seedBlocks: IndexedBlock[];
 }
 
-/** Chain hub: latest blocks first, then compact stats and market/network. */
+/** Chain hub: identity and dotted metrics, then the latest blocks. */
 export function ChainHubSection({
   chainId,
   summary,
@@ -257,11 +255,6 @@ export function ChainHubSection({
             </div>
           </>
         )}
-      </div>
-
-      <div className="chain-hub-section__metrics shrink-0 border-t border-border">
-        <ChainMarketCard chainId={chainId} market={market} embedded animated hubLayout />
-        <ChainNetworkCard chainId={chainId} network={network} embedded animated hubLayout />
       </div>
     </section>
   );
