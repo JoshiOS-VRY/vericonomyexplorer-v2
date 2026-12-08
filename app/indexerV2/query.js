@@ -144,18 +144,21 @@ async function getChainSummary(chainId, options = {}) {
   if (chain === 'vrc') {
     enrichedLatestBlocks = await enrichBlockInterestRates(chain, enrichedLatestBlocks, { db });
   }
-  const recentTransactions = (
-    await db.all(
-      `
+  const recentRows = await db.all(
+    `
 		SELECT txid, block_height, block_hash, tx_index, time, is_coinbase, is_coinstake
 		FROM transactions
-		WHERE chain_id = ?
+		WHERE chain_id = ? AND is_coinbase = 0 AND is_coinstake = 0
 		ORDER BY block_height DESC, tx_index DESC
 		LIMIT 25
 	`,
-      [chain]
-    )
-  ).map((tx) => mapTransaction(tx));
+    [chain]
+  );
+  const recentTransactions = await attachRecentTransactionDetails(
+    db,
+    chain,
+    recentRows.map((tx) => mapTransaction(tx))
+  );
 
   return {
     chainId: chain,
@@ -2727,6 +2730,120 @@ async function computeBlockTotals(db, chainId, blockHeight, txCount = 0) {
     outputValueAtomic: stringifyInteger(outputValueAtomic),
     outputValue: formatAtomic(chainId, outputValueAtomic),
   };
+}
+
+async function attachRecentTransactionDetails(db, chainId, transactions) {
+  if (!transactions.length) {
+    return transactions;
+  }
+
+  const withSummary = await attachTransactionSummaries(db, chainId, transactions, {
+    includeFees: true,
+  });
+  const txids = withSummary.map((tx) => tx.txid);
+  const placeholders = txids.map(() => '?').join(',');
+  const vins = await db.all(
+    `
+		SELECT txid, n, address, value_sats
+		FROM vins
+		WHERE chain_id = ? AND txid IN (${placeholders})
+		ORDER BY txid ASC, n ASC
+	`,
+    [chainId, ...txids]
+  );
+  const vouts = await db.all(
+    `
+		SELECT txid, n, address, value_sats
+		FROM vouts
+		WHERE chain_id = ? AND txid IN (${placeholders})
+		ORDER BY txid ASC, n ASC
+	`,
+    [chainId, ...txids]
+  );
+  const inputsByTxid = groupRowsByTxid(vins);
+  const outputsByTxid = groupRowsByTxid(vouts);
+
+  return withSummary.map((tx) => {
+    const inputs = inputsByTxid[tx.txid] || [];
+    const outputs = outputsByTxid[tx.txid] || [];
+    const senders = uniqueAddresses(inputs);
+    const senderSet = new Set(senders);
+    const recipients = uniqueAddresses(
+      [...outputs].sort((left, right) => compareAtomicDesc(left.value_sats, right.value_sats))
+    ).filter((address) => !senderSet.has(address));
+    const shownRecipients = recipients.length > 0 ? recipients : uniqueAddresses(outputs);
+    const sentSats = transferAmountSats(outputs, senderSet);
+
+    return Object.assign({}, tx, {
+      details: {
+        inputCount: inputs.length,
+        outputCount: outputs.length,
+        fromAddress: senders[0] || null,
+        fromExtra: Math.max(0, senders.length - 1),
+        toAddress: shownRecipients[0] || null,
+        toExtra: Math.max(0, shownRecipients.length - 1),
+        sentAtomic: stringifyInteger(sentSats),
+        sent: formatAtomic(chainId, sentSats),
+      },
+    });
+  });
+}
+
+function groupRowsByTxid(rows) {
+  const grouped = {};
+
+  for (const row of rows) {
+    if (!grouped[row.txid]) {
+      grouped[row.txid] = [];
+    }
+
+    grouped[row.txid].push(row);
+  }
+
+  return grouped;
+}
+
+function uniqueAddresses(rows) {
+  const seen = new Set();
+  const addresses = [];
+
+  for (const row of rows) {
+    if (!row.address || seen.has(row.address)) {
+      continue;
+    }
+
+    seen.add(row.address);
+    addresses.push(row.address);
+  }
+
+  return addresses;
+}
+
+function compareAtomicDesc(left, right) {
+  const leftValue = toBigInt(left);
+  const rightValue = toBigInt(right);
+
+  if (leftValue === rightValue) {
+    return 0;
+  }
+
+  return leftValue > rightValue ? -1 : 1;
+}
+
+function transferAmountSats(outputs, senderSet) {
+  let payment = 0n;
+  let total = 0n;
+
+  for (const output of outputs) {
+    const value = toBigInt(output.value_sats);
+    total += value;
+
+    if (!output.address || !senderSet.has(output.address)) {
+      payment += value;
+    }
+  }
+
+  return payment > 0n ? payment : total;
 }
 
 async function attachTransactionSummaries(db, chainId, transactions, options = {}) {

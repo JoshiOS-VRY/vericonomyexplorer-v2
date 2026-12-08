@@ -86,6 +86,18 @@ export interface IndexedTransaction {
   isCoinstake?: boolean;
   source?: string;
   summary?: TransactionSummary;
+  details?: TransactionDetails;
+}
+
+export interface TransactionDetails {
+  inputCount: number;
+  outputCount: number;
+  fromAddress?: string | null;
+  fromExtra: number;
+  toAddress?: string | null;
+  toExtra: number;
+  sentAtomic: string;
+  sent: AmountDisplay;
 }
 
 export interface TransactionSummary {
