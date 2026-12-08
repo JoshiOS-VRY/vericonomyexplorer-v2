@@ -14,6 +14,7 @@ import {
 } from '@/components/explorer/block/BlockDecor';
 import { ExtractedByCell } from '@/components/explorer/block/ExtractedByCell';
 import { formatHeight } from '@/components/explorer/ExplorerUi';
+import { ChainHubMetricLine } from '@/components/explorer/home/ChainHubMetricLine';
 import { ChainMarketCard } from '@/components/explorer/home/ChainMarketCard';
 import { ChainNetworkCard } from '@/components/explorer/home/ChainNetworkCard';
 import { useLatestBlocksPoll } from '@/hooks/useLatestBlocksPoll';
@@ -84,7 +85,7 @@ export function ChainHubSection({
         } as React.CSSProperties
       }
     >
-      <div className="chain-hub-section__identity flex shrink-0 items-center justify-between gap-4 border-b border-border px-4 py-4 sm:px-5">
+      <div className="chain-hub-section__identity flex shrink-0 items-start justify-between gap-4 border-b border-border px-4 py-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
           <ChainMark chainId={chainId} />
           <div className="min-w-0">
@@ -98,6 +99,7 @@ export function ChainHubSection({
             <p className="mt-1 text-xs text-fg-muted">
               {formatHeight(health.counts.addressCount)} addresses
             </p>
+            <ChainHubMetricLine chainId={chainId} market={market} network={network} />
           </div>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-3">

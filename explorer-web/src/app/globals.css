@@ -558,6 +558,43 @@
   min-height: 0;
 }
 
+.chain-hub-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.15rem 0;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+.chain-hub-metrics li {
+  display: inline;
+}
+
+.chain-hub-metrics li + li::before {
+  content: '●';
+  margin: 0 0.45rem;
+  color: var(--fg);
+  font-size: 0.55rem;
+  font-weight: 900;
+  vertical-align: 0.08em;
+}
+
+.chain-hub-metrics__label {
+  color: var(--fg-subtle);
+}
+
+.chain-hub-metrics__value {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
 .chain-hub-section__metrics {
   flex: 0 0 auto;
 }
